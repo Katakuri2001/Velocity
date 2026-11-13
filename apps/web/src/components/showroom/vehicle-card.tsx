@@ -34,7 +34,7 @@ export function VehicleCard({ vehicle, showActions = true }: VehicleCardProps) {
               alt={`${vehicle.manufacturer_id} ${vehicle.model} ${vehicle.year}`}
               fill
               className="object-cover object-center group-hover:scale-105 transition-transform duration-500"
-              priority
+              loading="lazy"
             />
           ) : (
             <div className="absolute inset-0 bg-gradient-to-br from-white/5 via-white/10 to-white/5">

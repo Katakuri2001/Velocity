@@ -84,11 +84,18 @@ export async function GET(request: Request) {
     image_url: primaryImages[String(v.id)] || undefined,
   }))
 
-  return NextResponse.json({
-    vehicles: vehiclesWithImages,
-    total,
-    page,
-    limit,
-    totalPages: Math.ceil(total / limit),
-  })
+  return NextResponse.json(
+    {
+      vehicles: vehiclesWithImages,
+      total,
+      page,
+      limit,
+      totalPages: Math.ceil(total / limit),
+    },
+    {
+      headers: {
+        'Cache-Control': 'public, max-age=300, stale-while-revalidate=60',
+      },
+    },
+  )
 }

@@ -74,7 +74,11 @@ export async function POST(request: Request): Promise<Response> {
   // Call search service (server-side — API keys never reach browser)
   try {
     const results = await imageSearchService(body)
-    return NextResponse.json(results)
+    return NextResponse.json(results, {
+      headers: {
+        'Cache-Control': 'public, max-age=300, stale-while-revalidate=60',
+      },
+    })
   } catch (error) {
     console.error('Image search error:', error)
     return NextResponse.json(

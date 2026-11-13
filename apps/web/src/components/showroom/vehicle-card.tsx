@@ -5,6 +5,8 @@ import { motion } from 'framer-motion'
 import Link from 'next/link'
 import { Button } from '@/components/ui/button'
 import { ImageOptimizer } from '@/components/showroom/image-optimizer'
+import { useFavorites } from '@/components/favorites/use-favorites'
+import { useComparison } from '@/components/comparison/use-comparison'
 import type { Vehicle } from '@/types/database'
 
 export interface VehicleCardProps {
@@ -13,6 +15,8 @@ export interface VehicleCardProps {
 }
 
 export function VehicleCard({ vehicle, showActions = true }: VehicleCardProps) {
+  const { toggleFavorite, isFavorited } = useFavorites()
+  const { toggleComparison, isCompared } = useComparison()
   return (
     <motion.div
       whileHover={{ y: -4, transition: { type: 'spring', stiffness: 300, damping: 30 } }}
@@ -85,7 +89,7 @@ export function VehicleCard({ vehicle, showActions = true }: VehicleCardProps) {
               >
                 View
               </Button>
-              <Button variant="ghost" size="sm" aria-label="Add to favorites" onClick={() => {}}>
+              <Button variant="ghost" size="sm" aria-label="Add to favorites" onClick={() => toggleFavorite(vehicle.id)} className={isFavorited(vehicle.id) ? 'text-accent-electric-blue' : undefined}>
                 <svg
                   className="w-4 h-4"
                   fill="none"
@@ -100,7 +104,7 @@ export function VehicleCard({ vehicle, showActions = true }: VehicleCardProps) {
                   />
                 </svg>
               </Button>
-              <Button variant="ghost" size="sm" aria-label="Compare" onClick={() => {}}>
+              <Button variant="ghost" size="sm" aria-label="Compare" onClick={() => toggleComparison(vehicle.id)} className={isCompared(vehicle.id) ? 'text-accent-electric-blue' : undefined}>
                 <svg
                   className="w-4 h-4"
                   fill="none"

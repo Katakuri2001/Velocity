@@ -15,7 +15,7 @@ export function Shell({ children }: { children: React.ReactNode }) {
 
   useEffect(() => {
     if (typeof window !== 'undefined' && typeof (window as any).gtag !== 'undefined') {
-      ;(window as any).gtag('event', 'page_view', {
+      (window as any).gtag('event', 'page_view', {
         page_path: pathname + searchParams.toString(),
       })
     }

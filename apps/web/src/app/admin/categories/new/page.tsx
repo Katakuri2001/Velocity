@@ -6,6 +6,8 @@ import { CategoryForm } from '@/components/admin/category-form'
 import { GlassPanel } from '@/components/ui/glass-panel'
 import { Button } from '@/components/ui/button'
 
+export const dynamic = 'force-dynamic'
+
 export default function NewCategoryPage() {
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState<string | null>(null)

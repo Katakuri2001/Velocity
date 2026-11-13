@@ -6,6 +6,8 @@ import { VehicleForm } from '@/components/admin/vehicle-form'
 import { GlassPanel } from '@/components/ui/glass-panel'
 import { Button } from '@/components/ui/button'
 
+export const dynamic = 'force-dynamic'
+
 export default function EditVehiclePage() {
   const router = useRouter()
   const params = useParams()

@@ -5,6 +5,8 @@ import Link from 'next/link'
 import { Button } from '@/components/ui/button'
 import { GlassPanel } from '@/components/ui/glass-panel'
 
+export const dynamic = 'force-dynamic'
+
 export default function AdminCategoriesPage() {
   const [categories, setCategories] = useState<any[]>([])
   const [loading, setLoading] = useState(true)

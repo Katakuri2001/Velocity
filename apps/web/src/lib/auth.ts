@@ -76,7 +76,7 @@ export async function signIn(email: string, password: string): Promise<{ success
       maxAge: 60 * 60 * 24 * 7, // 7 days
     })
 
-    return { success: false, error: 'Session cookie set in middleware context only' }
+    return { success: true }
   } catch {
     return { success: false, error: 'Authentication error' }
   }

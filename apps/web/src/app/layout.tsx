@@ -1,7 +1,10 @@
+'use client'
+
 import type { Metadata } from 'next'
 import { Barlow_Condensed, Inter } from 'next/font/google'
 import { SessionProvider } from '@/components/auth/session-provider'
 import { Shell } from '@/components/layout/shell'
+import { reportWebVitals } from '@/lib/web-vitals'
 import '@/styles/globals.css'
 
 const inter = Inter({ subsets: ['latin'], variable: '--font-inter' })
@@ -65,6 +68,7 @@ export const metadata: Metadata = {
 }
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
+  reportWebVitals()
   return (
     <html lang="en" className="h-full">
       <body className={`${inter.variable} ${barlowCondensed.variable} h-full bg-primaryBg text-primaryText`}>

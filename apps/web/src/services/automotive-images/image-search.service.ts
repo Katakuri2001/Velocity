@@ -18,10 +18,14 @@ import { imageValidation } from './image-validation.service'
 import { imageRanking } from './image-ranking.service'
 import { imageLicense } from './image-license.service'
 import type { VehicleImageQuery, VehicleImageResult } from './types/vehicle-image.types'
+import { UnsplashProvider } from './providers/unsplash.provider'
 
 // Singleton instances (used when dependencies are not injected)
 const defaultRegistry = new ProviderRegistry()
 let defaultCache: ImageCacheService | null = null
+
+// Register available providers (key presence checked lazily in isAvailable())
+defaultRegistry.register(new UnsplashProvider())
 
 /**
  * Register a provider adapter with the search service.

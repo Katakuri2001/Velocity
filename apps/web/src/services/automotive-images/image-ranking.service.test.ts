@@ -8,7 +8,7 @@
 
 import { describe, it, expect } from 'vitest'
 import { imageRanking } from './image-ranking.service'
-import type { VehicleImageQuery, VehicleImageResult } from '../types/vehicle-image.types'
+import type { VehicleImageQuery, VehicleImageResult } from './types/vehicle-image.types'
 
 describe('imageRanking', () => {
   it('returns empty array for empty input', () => {

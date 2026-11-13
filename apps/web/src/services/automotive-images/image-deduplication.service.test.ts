@@ -7,7 +7,7 @@
 
 import { describe, it, expect } from 'vitest'
 import { imageDeduplication } from './image-deduplication.service'
-import type { VehicleImageResult } from '../types/vehicle-image.types'
+import type { VehicleImageResult } from './types/vehicle-image.types'
 
 describe('imageDeduplication', () => {
   it('returns empty array for empty input', () => {

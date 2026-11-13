@@ -8,8 +8,8 @@
 
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest'
 import { ProviderRegistry } from './image-provider.registry'
-import type { VehicleImageQuery } from '../types/vehicle-image.types'
-import type { VehicleImageProvider } from '../image-provider.interface'
+import type { VehicleImageQuery } from './types/vehicle-image.types'
+import type { VehicleImageProvider } from './image-provider.interface'
 
 // Mock provider for testing
 class MockProvider implements VehicleImageProvider {

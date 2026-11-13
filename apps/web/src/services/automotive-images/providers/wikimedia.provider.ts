@@ -121,8 +121,8 @@ export class WikimediaProvider implements VehicleImageProvider {
       const imageInfo = pageObj.imageinfo?.[0]
       if (!imageInfo?.url) continue
 
-      const license = imageInfo.extmetadata?.License?.value
-      const artist = imageInfo.extmetadata?.Artist?.value
+      const license = imageInfo.extmetadata?.License?.value || ''
+      const artist = imageInfo.extmetadata?.Artist?.value || ''
 
       results.push({
         url: imageInfo.url,
@@ -135,8 +135,8 @@ export class WikimediaProvider implements VehicleImageProvider {
         attribution: artist,
         isRender: false,
         angle: query.angle,
-        relevanceScore: this.calculateRelevance(pageObj.title, query),
-        category: this.categorizeImage(pageObj.title, query),
+        relevanceScore: this.calculateRelevance(pageObj.title || '', query),
+        category: this.categorizeImage(pageObj.title || '', query),
       })
     }
 

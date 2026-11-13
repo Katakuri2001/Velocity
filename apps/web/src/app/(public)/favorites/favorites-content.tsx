@@ -52,8 +52,9 @@ export default function FavoritesContent() {
   if (!isLoaded) {
     return (
       <div className="max-w-7xl mx-auto px-6 py-12">
-        <h1 className="font-display text-3xl font-bold text-primaryText mb-8">Favorites</h1>
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <p className="section-kicker">Saved vehicles</p>
+        <h1 className="section-title mt-6">Favorites</h1>
+        <div className="mt-4 grid grid-cols-1 md:grid-cols-3 gap-6">
           {[1, 2, 3, 4, 5, 6].map((i) => (
             <Skeleton key={i} className="h-[420px] w-full" />
           ))}
@@ -65,7 +66,8 @@ export default function FavoritesContent() {
   if (favorites.length === 0) {
     return (
       <div className="max-w-7xl mx-auto px-6 py-12">
-        <h1 className="font-display text-3xl font-bold text-primaryText mb-8">Favorites</h1>
+        <p className="section-kicker">Saved vehicles</p>
+        <h1 className="section-title mt-6">Favorites</h1>
         <FavoritesEmpty />
       </div>
     )
@@ -73,9 +75,8 @@ export default function FavoritesContent() {
 
   return (
     <div className="max-w-7xl mx-auto px-6 py-12">
-      <h1 className="font-display text-3xl font-bold text-primaryText mb-8">
-        Favorites ({favorites.length})
-      </h1>
+      <p className="section-kicker">Saved vehicles</p>
+      <h1 className="section-title mt-6">Favorites ({favorites.length})</h1>
 
       {loading && (
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">

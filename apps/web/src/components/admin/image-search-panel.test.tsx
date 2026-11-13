@@ -101,7 +101,7 @@ describe('ImageSearchPanel', () => {
   })
 
   it('shows loading state while searching', async () => {
-    let resolveSearch: (value: any) => void
+    let resolveSearch: ((value: any) => void) | undefined = undefined
     mockSearchService.mockImplementation(
       () =>
         new Promise((resolve) => {
@@ -126,7 +126,7 @@ describe('ImageSearchPanel', () => {
 
     expect(screen.getByRole('button', { name: /searching/i })).toBeInTheDocument()
 
-    resolveSearch([])
+    resolveSearch!([])
     await vi.waitFor(() => {
       expect(screen.queryByRole('button', { name: /searching/i })).not.toBeInTheDocument()
     })

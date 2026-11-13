@@ -69,10 +69,9 @@ export default function CompareContent() {
 
   return (
     <div className="max-w-7xl mx-auto px-6 py-12">
-      <h1 className="font-display text-3xl font-bold text-primaryText mb-8">
-        Vehicle Comparison
-      </h1>
-      <p className="text-secondaryText font-manrope mb-8">
+      <p className="section-kicker">Compare vehicles</p>
+      <h1 className="section-title mt-6">Vehicle Comparison</h1>
+      <p className="mt-4 text-secondaryText font-manrope mb-8">
         Comparing {vehicles.length} vehicle{vehicles.length !== 1 ? 's' : ''}. Select up to 4.
       </p>
 

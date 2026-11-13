@@ -7,7 +7,7 @@
 
 import { describe, it, expect } from 'vitest'
 import { imageLicense } from './image-license.service'
-import type { VehicleImageResult } from '../types/vehicle-image.types'
+import type { VehicleImageResult } from './types/vehicle-image.types'
 
 describe('imageLicense', () => {
   it('returns empty array for empty input', () => {

@@ -61,9 +61,8 @@ export class CarImageProvider implements VehicleImageProvider {
 
         // Convert image bytes to base64 data URL for secure browser use
         // API key never reaches the browser
-        const base64 = btoa(
-          String.fromCharCode(...new Uint8Array(arrayBuffer)),
-        )
+        const bytes = Array.from(new Uint8Array(arrayBuffer))
+        const base64 = btoa(bytes.map((b) => String.fromCharCode(b)).join(''))
         const dataUrl = `data:${contentType};base64,${base64}`
 
         return [

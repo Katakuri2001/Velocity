@@ -104,10 +104,9 @@ export default async function InventoryPage({ searchParams }: InventoryPageProps
         <main className="flex-grow">
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
             <div>
-              <h1 className="font-display text-3xl font-bold text-primaryText">
-                Inventory
-              </h1>
-              <p className="text-secondaryText font-manrope">
+              <p className="section-kicker">Available inventory</p>
+              <h1 className="section-title mt-6">Inventory</h1>
+              <p className="mt-4 text-secondaryText font-manrope">
                 {total} vehicle{total !== 1 ? 's' : ''} available
               </p>
             </div>

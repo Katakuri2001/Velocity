@@ -16,6 +16,8 @@ export interface VehicleImageQuery {
   category?: string
   exteriorColor?: string
   angle?: 'front' | 'rear' | 'side' | 'front-3-4' | 'rear-3-4' | 'interior' | 'detail'
+  view?: string
+  vin?: string
   limit?: number
 }
 

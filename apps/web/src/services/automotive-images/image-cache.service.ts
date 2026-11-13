@@ -35,7 +35,7 @@ export class ImageCacheService {
   generateKey(provider: string, query: Record<string, unknown>): string {
     const sortedQuery = Object.keys(query)
       .sort()
-      .map((key) => `${key}=${query[key]}`)
+      .map((key) => `${key}=${String(query[key])}`)
       .join('&')
 
     const input = `${provider}:${sortedQuery}`

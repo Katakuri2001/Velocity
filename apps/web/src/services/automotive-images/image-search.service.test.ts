@@ -8,7 +8,7 @@
 
 import { describe, it, expect, vi } from 'vitest'
 import { imageSearchService } from './image-search.service'
-import type { VehicleImageQuery, VehicleImageResult } from '../types/vehicle-image.types'
+import type { VehicleImageQuery, VehicleImageResult } from './types/vehicle-image.types'
 
 describe('imageSearchService', () => {
   it('returns results from cache when available', async () => {

@@ -6,7 +6,7 @@
 
 import { describe, it, expect } from 'vitest'
 import { imageValidation } from './image-validation.service'
-import type { VehicleImageResult } from '../types/vehicle-image.types'
+import type { VehicleImageResult } from './types/vehicle-image.types'
 
 describe('imageValidation', () => {
   it('returns empty array for empty input', () => {

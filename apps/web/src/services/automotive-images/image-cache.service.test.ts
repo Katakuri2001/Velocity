@@ -7,7 +7,7 @@
 
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest'
 import { ImageCacheService } from './image-cache.service'
-import type { VehicleImageResult } from '../types/vehicle-image.types'
+import type { VehicleImageResult } from './types/vehicle-image.types'
 
 // Mock R2 bucket
 const mockR2Bucket = {

@@ -2,109 +2,107 @@
 
 import * as React from 'react'
 import Link from 'next/link'
-import { useSession } from '@/components/auth/session-provider'
-import { Button } from '@/components/ui/button'
-import { GlassPanel } from '@/components/ui/glass-panel'
+import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
 import { Menu, X } from 'lucide-react'
 
 const navLinks = [
   { href: '/', label: 'Home' },
-  { href: '/inventory', label: 'Inventory' },
-  { href: '/compare', label: 'Compare' },
-  { href: '/favorites', label: 'Favorites' },
+  { href: '/#collection', label: 'Our collection' },
+  { href: '/#about', label: 'About' },
+  { href: '/#contact', label: 'Contact' },
 ]
 
 export function Navbar() {
-  const { session } = useSession()
   const [mobileMenuOpen, setMobileMenuOpen] = React.useState(false)
+  const [scrolled, setScrolled] = React.useState(false)
+  const reduceMotion = useReducedMotion()
+
+  React.useEffect(() => {
+    const update = () => setScrolled(window.scrollY > 28)
+    update()
+    window.addEventListener('scroll', update, { passive: true })
+    return () => window.removeEventListener('scroll', update)
+  }, [])
 
   return (
-    <GlassPanel className="sticky top-0 z-40 px-6 py-4">
-      <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-4">
-        <Link href="/" className="text-xl font-display font-bold text-primaryText tracking-tight">
-          VELOCITY
-        </Link>
+    <header className="fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:px-6 sm:pt-5">
+      <motion.div
+        animate={{
+          backgroundColor: scrolled || mobileMenuOpen ? 'rgba(8, 8, 7, 0.82)' : 'rgba(8, 8, 7, 0.24)',
+          borderColor: scrolled || mobileMenuOpen ? 'rgba(255, 255, 255, 0.13)' : 'rgba(255, 255, 255, 0.08)',
+        }}
+        transition={{ duration: reduceMotion ? 0 : 0.35 }}
+        className="mx-auto max-w-[1500px] overflow-hidden rounded-2xl border backdrop-blur-xl"
+      >
+        <div className="flex h-16 items-center justify-between px-5 lg:px-7">
+          <Link href="/" className="group flex items-center gap-3" aria-label="Velocity home">
+            <span className="relative grid h-8 w-8 place-items-center border border-[#d6ff00]/45 text-[10px] font-bold text-[#d6ff00] transition-colors group-hover:bg-[#d6ff00] group-hover:text-black">
+              V
+              <span className="absolute -right-1 -top-1 h-1.5 w-1.5 bg-[#d6ff00]" />
+            </span>
+            <span className="font-display text-xl font-semibold uppercase tracking-[0.2em] text-white">
+              Velocity
+            </span>
+          </Link>
 
-        <div className="hidden md:flex gap-6 items-center">
-          {navLinks.map((link) => (
-            <Link
-              key={link.href}
-              href={link.href}
-              className="text-secondaryText hover:text-primaryText transition-colors text-sm font-manrope"
-            >
-              {link.label}
-            </Link>
-          ))}
-        </div>
-
-        <div className="flex items-center gap-3">
-          <button
-            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="md:hidden p-2 text-secondaryText hover:text-primaryText"
-            aria-label="Toggle menu"
-          >
-            {mobileMenuOpen ? <X size={20} /> : <Menu size={20} />}
-          </button>
-          {session ? (
-            <>
-              <span className="text-xs text-secondaryText font-manrope">{session.user.email}</span>
-              <Button variant="ghost" size="sm" className="text-secondaryText hover:text-primaryText" onClick={() => {}}>
-                Sign out
-              </Button>
-            </>
-          ) : (
-            <>
-              <Button variant="outline" size="sm">
-                <Link href="/login" className="flex items-center justify-center w-full h-full">
-                  Sign in
-                </Link>
-              </Button>
-              <Button size="sm">
-                <Link href="/signup" className="flex items-center justify-center w-full h-full">
-                  Create account
-                </Link>
-              </Button>
-            </>
-          )}
-        </div>
-      </div>
-
-      {mobileMenuOpen && (
-        <div className="md:hidden bg-secondaryBg border-t glass-border p-4">
-          <nav className="flex flex-col gap-3">
+          <nav className="hidden items-center gap-8 lg:flex" aria-label="Primary navigation">
             {navLinks.map((link) => (
               <Link
                 key={link.href}
                 href={link.href}
-                onClick={() => setMobileMenuOpen(false)}
-                className="block px-3 py-2 text-sm font-manrope text-secondaryText hover:text-primaryText hover:bg-white/5 rounded-md"
+                className="nav-line text-[11px] font-semibold uppercase tracking-[0.18em] text-white/65 transition-colors hover:text-white"
               >
                 {link.label}
               </Link>
             ))}
-            <div className="mt-4 pt-4 border-t border-white/10">
-              {session ? (
-                <Button variant="ghost" size="sm" className="w-full" onClick={() => {}}>
-                  Sign out
-                </Button>
-              ) : (
-                <>
-                  <Button variant="outline" size="sm" className="w-full mb-2">
-                    <Link href="/login" className="flex items-center justify-center w-full h-full">
-                      Sign in
-                    </Link>
-                  </Button>
-                  <Button size="sm" className="w-full">
-                    <Link href="/signup" className="flex items-center justify-center w-full h-full">
-                      Create account
-                    </Link>
-                  </Button>
-                </>
-              )}
-            </div>
           </nav>
+
+          <div className="flex items-center gap-3">
+            <Link
+              href="/#collection"
+              className="hidden items-center gap-3 bg-[#d6ff00] px-5 py-3 text-[10px] font-bold uppercase tracking-[0.16em] text-black transition-colors hover:bg-white sm:inline-flex"
+            >
+              Explore collection
+              <span aria-hidden="true">↗</span>
+            </Link>
+            <button
+              type="button"
+              onClick={() => setMobileMenuOpen((open) => !open)}
+              className="grid h-11 w-11 place-items-center border border-white/15 text-white lg:hidden"
+              aria-label="Toggle navigation"
+              aria-expanded={mobileMenuOpen}
+            >
+              {mobileMenuOpen ? <X size={19} /> : <Menu size={19} />}
+            </button>
+          </div>
         </div>
-      )}
-    </GlassPanel>
+
+        <AnimatePresence>
+          {mobileMenuOpen && (
+            <motion.nav
+              initial={{ height: 0, opacity: 0 }}
+              animate={{ height: 'auto', opacity: 1 }}
+              exit={{ height: 0, opacity: 0 }}
+              transition={{ duration: reduceMotion ? 0 : 0.28 }}
+              className="border-t border-white/10 lg:hidden"
+            >
+              <div className="flex flex-col p-3">
+                {navLinks.map((link, index) => (
+                  <Link
+                    key={link.href}
+                    href={link.href}
+                    onClick={() => setMobileMenuOpen(false)}
+                    className="flex items-center justify-between border-b border-white/8 px-3 py-4 text-sm uppercase tracking-[0.18em] text-white/75 last:border-0"
+                  >
+                    {link.label}
+                    <span className="text-[10px] text-[#d6ff00]">0{index + 1}</span>
+                  </Link>
+                ))}
+              </div>
+            </motion.nav>
+          )}
+        </AnimatePresence>
+      </motion.div>
+    </header>
   )
 }

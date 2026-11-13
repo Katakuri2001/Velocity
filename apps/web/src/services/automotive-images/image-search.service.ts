@@ -91,7 +91,10 @@ export async function imageSearchService(
   const cache = c || getCache()
 
   // Build cache key from query
-  const cacheKey = cache.generateKey('all-providers', query)
+  const cacheKey = cache.generateKey(
+    'all-providers',
+    query as unknown as Record<string, unknown>,
+  )
 
   // Step 1: Check cache
   const cached = await cache.get(cacheKey)

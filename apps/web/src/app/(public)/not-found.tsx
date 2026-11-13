@@ -4,13 +4,15 @@ import { Button } from '@/components/ui/button'
 export default function NotFound() {
   return (
     <div className="max-w-7xl mx-auto px-6 py-24 text-center">
-      <div className="w-16 h-16 rounded-full bg-secondaryBg flex items-center justify-center mx-auto mb-6">
-        <span className="text-3xl">🏎️</span>
+      <div className="relative inline-flex items-center justify-center">
+        <div className="absolute inset-0 rounded-full bg-[#d6ff00]/10 blur-[20px]" />
+        <div className="relative w-16 h-16 rounded-full bg-secondaryBg flex items-center justify-center mx-auto mb-6 z-10 border glass-border">
+          <span className="text-3xl">🏎️</span>
+        </div>
       </div>
-      <h1 className="font-display text-3xl font-bold text-primaryText mb-4">
-        Vehicle not found
-      </h1>
-      <p className="text-secondaryText font-manrope mb-8 max-w-md mx-auto">
+      <p className="section-kicker mb-4">Vehicle not found</p>
+      <h1 className="section-title mb-6">Vehicle not found</h1>
+      <p className="text-secondaryText font-manrope mb-10 max-w-md mx-auto">
         The vehicle you're looking for may have been sold or is no longer available.
       </p>
       <div className="flex flex-col sm:flex-row gap-3 justify-center">

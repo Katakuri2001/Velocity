@@ -1,10 +1,15 @@
 import type { Metadata } from 'next'
-import { Inter } from 'next/font/google'
+import { Barlow_Condensed, Inter } from 'next/font/google'
 import { SessionProvider } from '@/components/auth/session-provider'
 import { Shell } from '@/components/layout/shell'
 import '@/styles/globals.css'
 
 const inter = Inter({ subsets: ['latin'], variable: '--font-inter' })
+const barlowCondensed = Barlow_Condensed({
+  subsets: ['latin'],
+  variable: '--font-display',
+  weight: ['400', '500', '600', '700'],
+})
 
 export const metadata: Metadata = {
   title: {
@@ -61,12 +66,12 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <SessionProvider>
-      <html lang="en" className="h-full">
-        <body className={`${inter.variable} h-full bg-primaryBg text-primaryText`}>
+    <html lang="en" className="h-full">
+      <body className={`${inter.variable} ${barlowCondensed.variable} h-full bg-primaryBg text-primaryText`}>
+        <SessionProvider>
           <Shell>{children}</Shell>
-        </body>
-      </html>
-    </SessionProvider>
+        </SessionProvider>
+      </body>
+    </html>
   )
 }

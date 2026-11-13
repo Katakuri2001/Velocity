@@ -8,7 +8,7 @@ import { useEffect } from 'react'
  * Must be a client component because it calls reportWebVitals() which uses
  * browser APIs (web-vitals library).
  */
-export function WebVitalsProvider({ children }: { children: React.ReactNode }) {
+export function WebVitalsProvider({ children }: { children?: React.ReactNode }) {
   useEffect(() => {
     reportWebVitals()
   }, [])

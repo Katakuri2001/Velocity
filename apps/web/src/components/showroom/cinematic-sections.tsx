@@ -1,17 +1,12 @@
 'use client'
 
-import * as React from 'react'
 import { CinematicReveal } from './cinematic-reveal'
 import { CountUp } from './count-up'
 
-const DETAIL_IMAGE =
-  'https://pub-8c38cfe6583241abbd047c611c9137dc.r2.dev/vehicles/mclaren/mclaren-750s/primary.png'
-const LOCAL_DETAIL = '/images/previewcars/mclaren-750s.jpg'
+const DETAIL_IMAGE = '/images/homepage/chiron-detail.jpg'
 
-/** Dark detail close-up. One existing render, cropped with object-position only. */
+/** Dark detail close-up. One real photograph, cropped with object-position only. */
 export function DetailSection() {
-  const [src, setSrc] = React.useState(DETAIL_IMAGE)
-
   return (
     <section className="relative overflow-hidden bg-[#050505] px-5 py-20 sm:px-8 md:py-28">
       <div className="mx-auto max-w-6xl">
@@ -27,11 +22,10 @@ export function DetailSection() {
         <CinematicReveal delay={0.08}>
           <div className="relative mt-10 aspect-[16/6] w-full overflow-hidden rounded-xl border border-[#262626] bg-[#0a0a0a]">
             <img
-              src={src}
-              onError={() => setSrc(LOCAL_DETAIL)}
-              alt="Close view of bodywork and wheel from a studio render"
+              src={DETAIL_IMAGE}
+              alt="Bugatti Chiron grille and badge, real photograph"
               className="absolute inset-0 h-full w-full object-cover"
-              style={{ objectPosition: '50% 57%' }}
+              style={{ objectPosition: '50% 45%' }}
               loading="lazy"
               decoding="async"
             />
@@ -126,6 +120,10 @@ export function FooterCloser() {
           </p>
           <p className="mt-8 text-[0.68rem] font-manrope uppercase tracking-[0.4em] text-[#a6a39c]">
             Eleven cars. One standard.
+          </p>
+          <p className="mx-auto mt-6 max-w-2xl text-xs leading-relaxed text-[#a6a39c]">
+            Photography: Valentin Eyckmans / Pexels · Edoardo Giudici Saraval / Unsplash ·
+            Shane West / Pexels · Vlad Alexandru Popa / Pexels · Pexels contributors.
           </p>
         </CinematicReveal>
       </div>

@@ -3,7 +3,7 @@
 import Image from 'next/image'
 import { CinematicReveal } from './cinematic-reveal'
 
-const SHOWROOM_IMAGE = '/images/previewcars/porsche-911-gt3.jpg'
+const SHOWROOM_IMAGE = '/images/homepage/aventador.jpg'
 
 /** Glass showroom strip: one framed local image, flat dark stage, no gradients. */
 export function ShowroomSection() {
@@ -27,7 +27,7 @@ export function ShowroomSection() {
           <div className="relative aspect-[16/8] w-full overflow-hidden rounded-xl border border-[#262626] bg-[#0a0a0a]">
             <Image
               src={SHOWROOM_IMAGE}
-              alt="Porsche 911 GT3 in the showroom"
+              alt="Lamborghini Aventador, real photograph"
               fill
               sizes="(max-width: 768px) 100vw, 1152px"
               className="object-cover object-center"

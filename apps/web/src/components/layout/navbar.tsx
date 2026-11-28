@@ -4,7 +4,6 @@ import * as React from 'react'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { AnimatePresence, motion } from 'framer-motion'
-import { useSession } from '@/components/auth/session-provider'
 import { GlassPanel } from '@/components/ui/glass-panel'
 import { Menu, X } from 'lucide-react'
 import { VoiceToggle } from './voice-toggle'
@@ -17,7 +16,6 @@ const navLinks = [
 ]
 
 export function Navbar() {
-  const { session } = useSession()
   const pathname = usePathname()
   const [mobileMenuOpen, setMobileMenuOpen] = React.useState(false)
 
@@ -56,29 +54,12 @@ export function Navbar() {
 
             <div className="hidden items-center gap-2 lg:flex">
               <VoiceToggle />
-              {session ? (
-                <>
-                  <span className="max-w-40 truncate text-xs text-secondaryText">{session.user.email}</span>
-                  <button className="focus-ring rounded-lg border border-glassBorder px-3 py-2 text-xs text-secondaryText transition-colors hover:text-primaryText">
-                    Sign out
-                  </button>
-                </>
-              ) : (
-                <>
-                  <Link
-                    href="/login"
-                    className="focus-ring rounded-lg border border-glassBorder px-4 py-2 text-sm font-manrope text-primaryText transition-colors hover:bg-white/5"
-                  >
-                    Sign in
-                  </Link>
-                  <Link
-                    href="/signup"
-                    className="focus-ring rounded-lg bg-accentChampagne px-4 py-2 text-sm font-semibold text-[#241a0c] transition-colors hover:bg-[#e8cfa5]"
-                  >
-                    Create account
-                  </Link>
-                </>
-              )}
+              <Link
+                href="/inventory/ferrari-sf90#enquiry"
+                className="focus-ring rounded-lg bg-accentChampagne px-4 py-2 text-sm font-semibold text-[#241a0c] transition-colors hover:bg-[#e8cfa5]"
+              >
+                Enquire
+              </Link>
             </div>
 
             <button
@@ -121,28 +102,13 @@ export function Navbar() {
                     <VoiceToggle />
                   </div>
                   <div className="grid grid-cols-2 gap-2">
-                    {session ? (
-                      <button className="focus-ring col-span-2 rounded-lg border border-glassBorder px-4 py-3 text-sm text-secondaryText">
-                        Sign out
-                      </button>
-                    ) : (
-                      <>
-                        <Link
-                          href="/login"
-                          onClick={() => setMobileMenuOpen(false)}
-                          className="focus-ring rounded-lg border border-glassBorder px-4 py-3 text-center text-sm text-primaryText"
-                        >
-                          Sign in
-                        </Link>
-                        <Link
-                          href="/signup"
-                          onClick={() => setMobileMenuOpen(false)}
-                          className="focus-ring rounded-lg bg-accentChampagne px-4 py-3 text-center text-sm font-semibold text-[#241a0c]"
-                        >
-                          Create account
-                        </Link>
-                      </>
-                    )}
+                    <Link
+                      href="/inventory/ferrari-sf90#enquiry"
+                      onClick={() => setMobileMenuOpen(false)}
+                      className="focus-ring col-span-2 rounded-lg bg-accentChampagne px-4 py-3 text-center text-sm font-semibold text-[#241a0c]"
+                    >
+                      Enquire
+                    </Link>
                   </div>
                 </nav>
               </motion.div>

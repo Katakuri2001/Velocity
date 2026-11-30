@@ -6,6 +6,7 @@ import { Skeleton } from '@/components/ui/skeleton'
 import { Button } from '@/components/ui/button'
 import { VehicleCardSkeleton } from '@/components/showroom/vehicle-card-skeleton'
 import { ImageOptimizer } from '@/components/showroom/image-optimizer'
+import Link from 'next/link'
 
 export const dynamic = 'force-dynamic'
 
@@ -33,8 +34,15 @@ type FilterParams = {
   manufacturer?: string
   category?: string
   availability?: string
+  year?: string
   minPrice?: string
   maxPrice?: string
+  minHorsepower?: string
+  maxHorsepower?: string
+  maxMileage?: string
+  transmission?: string
+  fuel?: string
+  drivetrain?: string
   sort?: string
   page?: string
   limit?: string
@@ -48,8 +56,15 @@ async function getInventoryData(filters: FilterParams) {
   const manufacturer = filters.manufacturer || ''
   const category = filters.category || ''
   const availability = filters.availability || ''
+  const year = filters.year || ''
   const minPrice = filters.minPrice || ''
   const maxPrice = filters.maxPrice || ''
+  const minHorsepower = filters.minHorsepower || ''
+  const maxHorsepower = filters.maxHorsepower || ''
+  const maxMileage = filters.maxMileage || ''
+  const transmission = filters.transmission || ''
+  const fuel = filters.fuel || ''
+  const drivetrain = filters.drivetrain || ''
   const sort = filters.sort || 'latest'
   const page = parseInt(filters.page || '1', 10)
   const limit = parseInt(filters.limit || '12', 10)
@@ -59,7 +74,7 @@ async function getInventoryData(filters: FilterParams) {
     fetch(`${baseUrl}/api/manufacturers`, { cache: 'no-store' }),
     fetch(`${baseUrl}/api/categories`, { cache: 'no-store' }),
     fetch(
-      `${baseUrl}/api/vehicles?manufacturer=${encodeURIComponent(manufacturer)}&category=${encodeURIComponent(category)}&availability=${encodeURIComponent(availability)}&minPrice=${encodeURIComponent(minPrice)}&maxPrice=${encodeURIComponent(maxPrice)}&sort=${encodeURIComponent(sort)}&page=${page}&limit=${limit}`,
+      `${baseUrl}/api/vehicles?manufacturer=${encodeURIComponent(manufacturer)}&category=${encodeURIComponent(category)}&availability=${encodeURIComponent(availability)}&year=${encodeURIComponent(year)}&minPrice=${encodeURIComponent(minPrice)}&maxPrice=${encodeURIComponent(maxPrice)}&minHorsepower=${encodeURIComponent(minHorsepower)}&maxHorsepower=${encodeURIComponent(maxHorsepower)}&maxMileage=${encodeURIComponent(maxMileage)}&transmission=${encodeURIComponent(transmission)}&fuel=${encodeURIComponent(fuel)}&drivetrain=${encodeURIComponent(drivetrain)}&sort=${encodeURIComponent(sort)}&page=${page}&limit=${limit}`,
       { cache: 'no-store' },
     ),
   ])
@@ -72,19 +87,46 @@ async function getInventoryData(filters: FilterParams) {
     manufacturers: manuData.manufacturers || [],
     categories: catData.categories || [],
     vehicles: vehData.vehicles || [],
+    years: vehData.years || [],
     total: vehData.total || 0,
   }
 }
 
 export default async function InventoryPage({ searchParams }: InventoryPageProps) {
-  const { manufacturers, categories, vehicles, total } = await getInventoryData(searchParams)
+  const { manufacturers, categories, vehicles, years, total } = await getInventoryData(searchParams)
 
   const manufacturer = searchParams.manufacturer || ''
   const category = searchParams.category || ''
   const availability = searchParams.availability || ''
+  const year = searchParams.year || ''
   const minPrice = searchParams.minPrice || ''
   const maxPrice = searchParams.maxPrice || ''
+  const minHorsepower = searchParams.minHorsepower || ''
+  const maxHorsepower = searchParams.maxHorsepower || ''
+  const maxMileage = searchParams.maxMileage || ''
+  const transmission = searchParams.transmission || ''
+  const fuel = searchParams.fuel || ''
+  const drivetrain = searchParams.drivetrain || ''
   const sort = searchParams.sort || 'latest'
+
+  const currentFilters: Record<string, string> = {}
+  const filterEntries: Array<[string, string]> = [
+    ['manufacturer', manufacturer],
+    ['category', category],
+    ['availability', availability],
+    ['year', year],
+    ['minPrice', minPrice],
+    ['maxPrice', maxPrice],
+    ['minHorsepower', minHorsepower],
+    ['maxHorsepower', maxHorsepower],
+    ['maxMileage', maxMileage],
+    ['transmission', transmission],
+    ['fuel', fuel],
+    ['drivetrain', drivetrain],
+  ]
+  for (const [key, value] of filterEntries) {
+    if (value) currentFilters[key] = value
+  }
 
   return (
     <div className="max-w-7xl mx-auto px-6 py-12">
@@ -93,11 +135,19 @@ export default async function InventoryPage({ searchParams }: InventoryPageProps
           <FilterSidebar
             manufacturers={manufacturers}
             categories={categories}
+            years={years}
             selectedManufacturer={manufacturer}
             selectedCategory={category}
             selectedAvailability={availability}
+            selectedYear={year}
             minPrice={minPrice}
             maxPrice={maxPrice}
+            minHorsepower={minHorsepower}
+            maxHorsepower={maxHorsepower}
+            maxMileage={maxMileage}
+            selectedTransmission={transmission}
+            selectedFuel={fuel}
+            selectedDrivetrain={drivetrain}
           />
         </aside>
 
@@ -113,7 +163,7 @@ export default async function InventoryPage({ searchParams }: InventoryPageProps
 
             <div className="flex gap-3">
               <ViewModeToggle />
-              <SortControls currentSort={sort} />
+              <SortControls currentSort={sort} currentFilters={currentFilters} />
             </div>
           </div>
 
@@ -123,7 +173,12 @@ export default async function InventoryPage({ searchParams }: InventoryPageProps
                 <p className="text-secondaryText font-manrope text-lg">
                   No vehicles found matching your criteria.
                 </p>
-                <Button onClick={() => {}}>Clear all filters</Button>
+                <Link
+                  href="/inventory"
+                  className="inline-flex items-center justify-center rounded-lg font-medium transition-all bg-accent-electric-blue text-primaryBg hover:bg-accent-champagne hover:text-primaryBg px-4 py-2 text-base"
+                >
+                  Clear all filters
+                </Link>
               </div>
             ) : (
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">

@@ -51,13 +51,13 @@ export type JsonLdAutoDealer = {
   name: string
   image: string
   description: string
-  telephone: string
+  telephone?: string
   address: {
     '@type': string
-    streetAddress: string
-    addressLocality: string
-    addressRegion: string
-    postalCode: string
+    streetAddress?: string
+    addressLocality?: string
+    addressRegion?: string
+    postalCode?: string
     addressCountry: string
   }
   aggregateRating?: {
@@ -175,25 +175,45 @@ export function generateVehicleJsonLd(vehicle: {
  * Generate JSON-LD structured data for an AutoDealer.
  */
 export function generateAutoDealerJsonLd(): JsonLdAutoDealer {
+  // Dealer information — configure via environment variables.
+  // These defaults are clearly placeholders and should be replaced with real
+  // business details before production deployment.
+  // Do not fabricate ratings, reviews, or addresses.
+  const dealerName = process.env.DEALER_NAME || SITE_NAME
+  const dealerTelephone = process.env.DEALER_TELEPHONE || undefined
+  const dealerStreet = process.env.DEALER_STREET_ADDRESS || undefined
+  const dealerLocality = process.env.DEALER_ADDRESS_LOCALITY || undefined
+  const dealerRegion = process.env.DEALER_ADDRESS_REGION || undefined
+  const dealerPostal = process.env.DEALER_POSTAL_CODE || undefined
+  const dealerCountry = process.env.DEALER_ADDRESS_COUNTRY || 'US'
+
+  const address: JsonLdAutoDealer['address'] = {
+    '@type': 'PostalAddress',
+    addressCountry: dealerCountry,
+  }
+
+  if (dealerStreet) {
+    address.streetAddress = dealerStreet
+  }
+  if (dealerLocality) {
+    address.addressLocality = dealerLocality
+  }
+  if (dealerRegion) {
+    address.addressRegion = dealerRegion
+  }
+  if (dealerPostal) {
+    address.postalCode = dealerPostal
+  }
+
   return {
     '@context': 'https://schema.org/',
     '@type': 'AutoDealer',
-    name: SITE_NAME,
+    name: dealerName,
     image: `${SITE_URL}/images/backgrounds/showroom.jpg`,
     description: SITE_DESCRIPTION,
-    telephone: '+1 (555) 010-2020',
-    address: {
-      '@type': 'PostalAddress',
-      streetAddress: '123 Automotive Boulevard',
-      addressLocality: 'Luxury City',
-      addressRegion: 'LC',
-      postalCode: '10001',
-      addressCountry: 'US',
-    },
-    aggregateRating: {
-      '@type': 'AggregateRating',
-      ratingValue: '4.9',
-      reviewCount: '128',
-    },
+    ...(dealerTelephone ? { telephone: dealerTelephone } : {}),
+    address,
+    // aggregateRating is intentionally omitted unless configured with genuine,
+    // verified review data. Do not fabricate ratings or review counts.
   }
 }

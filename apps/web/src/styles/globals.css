@@ -9,7 +9,7 @@
     --color-elevated-surface: rgba(255, 255, 255, 0.055);
     --color-glass-border: rgba(255, 255, 255, 0.12);
     --color-primary-text: #F5F5F5;
-    --color-secondary-text: #A3A6AC;
+    --color-secondary-text: #C9CCD2;
     --color-accent-champagne: #C5B39E;
     --color-accent-electric-blue: #D6FF00;
 
@@ -132,7 +132,7 @@
   }
 
   .form-label {
-    @apply block text-[9px] font-bold uppercase tracking-[0.2em] text-white/35;
+    @apply block text-[9px] font-bold uppercase tracking-[0.2em] text-white/60;
   }
 
   .nav-line {

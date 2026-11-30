@@ -1,13 +1,40 @@
 import { NextResponse } from 'next/server'
 import { db } from '@/lib/db'
-import { requireRole } from '@/lib/auth'
+import { requirePermission } from '@/lib/auth'
+
+export async function GET(
+  request: Request,
+  { params }: { params: { id: string } },
+) {
+  try {
+    await requirePermission('test-drives:read')
+
+    const { id } = params
+    const testDrive = await db.get(
+      'SELECT * FROM test_drive_requests WHERE id = ?',
+      [id],
+    )
+    if (!testDrive) {
+      return NextResponse.json({ error: 'Test drive not found' }, { status: 404 })
+    }
+    return NextResponse.json({ test_drive_request: testDrive })
+  } catch (err: any) {
+    if (err.message === 'Authentication required') {
+      return NextResponse.json({ error: 'Authentication required' }, { status: 401 })
+    }
+    if (err.message === 'Insufficient permissions') {
+      return NextResponse.json({ error: 'Insufficient permissions' }, { status: 403 })
+    }
+    return NextResponse.json({ error: 'Failed to fetch test drive' }, { status: 500 })
+  }
+}
 
 export async function PUT(
   request: Request,
   { params }: { params: { id: string } },
 ) {
   try {
-    await requireRole('admin')
+    await requirePermission('test-drives:write')
 
     const { id } = params
     const body = await request.json()

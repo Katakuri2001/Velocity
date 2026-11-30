@@ -15,7 +15,7 @@
 - **DNS:** Propagating — may take a few minutes for the pages.dev domain to resolve
 
 ## Images sourced from auto.dev (no watermarks — real dealer photos)
-Used your API key (`sk_ad_4hBSpjSaMwyvVo4OBiHJg3Pl`) to fetch real vehicle photos:
+Used your API key (redacted — see env placeholders) to fetch real vehicle photos:
 
 | File | Vehicle | Year | VIN | Source |
 |------|---------|------|-----|--------|

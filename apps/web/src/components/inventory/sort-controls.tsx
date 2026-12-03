@@ -5,6 +5,7 @@ import Link from 'next/link'
 
 interface SortControlsProps {
   currentSort: string
+  currentFilters?: Record<string, string>
 }
 
 const sortOptions = [
@@ -16,9 +17,14 @@ const sortOptions = [
   { value: 'horsepower_desc', label: 'Highest horsepower' },
 ]
 
-export function SortControls({ currentSort }: SortControlsProps) {
+export function SortControls({ currentSort, currentFilters }: SortControlsProps) {
   const buildUrl = (sort: string): string => {
     const params = new URLSearchParams()
+    if (currentFilters) {
+      Object.entries(currentFilters).forEach(([key, value]) => {
+        if (value) params.set(key, value)
+      })
+    }
     params.set('sort', sort)
     return `/inventory?${params.toString()}`
   }

@@ -134,7 +134,8 @@ Velocity/
 | Glass border | `rgba(255,255,255,0.12)` | Thin illuminated borders |
 | Primary text | `#F5F5F5` | Headlines, important text |
 | Secondary text | `#A3A6AC` | Body text, labels |
-| Accent | Champagne silver + electric blue | CTA buttons, highlights, interactive states |
+| Accent | Yellow-green #D6FF00 | CTA buttons, highlights, interactive states |
+| Secondary accent | Champagne silver #C5B39E | Eyebrow text, secondary highlights |
 
 **Constraint:** No excessive neon colors. Accent is restrained and sophisticated.
 
@@ -144,7 +145,7 @@ Velocity/
 |----------|-------------|
 | Interface elements | Inter / Manrope |
 | Technical information | Space Grotesk |
-| Editorial headlines | Sophisticated display/serif font (oversized, selective) |
+| Editorial headlines | Barlow Condensed (oversized, selective, uppercase) |
 
 ### 4.3 Liquid Glass
 

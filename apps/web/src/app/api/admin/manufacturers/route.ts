@@ -1,10 +1,10 @@
 import { NextResponse } from 'next/server'
 import { db } from '@/lib/db'
-import { requireRole } from '@/lib/auth'
+import { requirePermission } from '@/lib/auth'
 
 export async function GET() {
   try {
-    await requireRole('admin')
+    await requirePermission('manufacturers:read')
 
     const manufacturers = await db.query(
       'SELECT * FROM manufacturers ORDER BY name ASC',
@@ -24,7 +24,7 @@ export async function GET() {
 
 export async function POST(request: Request) {
   try {
-    await requireRole('admin')
+    await requirePermission('manufacturers:write')
 
     const body = await request.json()
     const { name, slug, logo_url, description, is_active } = body

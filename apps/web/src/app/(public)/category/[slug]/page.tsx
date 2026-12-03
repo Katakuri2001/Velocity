@@ -93,13 +93,9 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
         />
         <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
         <div className="relative z-10 p-8">
-          <span className="text-xs font-manrope text-accent-champagne uppercase tracking-wider mb-2 block">
-            Category
-          </span>
-          <h1 className="font-display text-4xl font-bold text-primaryText mb-4">
-            {category.name}
-          </h1>
-          <p className="text-lg text-secondaryText font-manrope max-w-lg">
+          <p className="section-kicker">Category</p>
+          <h1 className="section-title mt-6">{category.name}</h1>
+          <p className="mt-4 text-lg text-secondaryText font-manrope max-w-lg">
             {category.description || `Explore our collection of ${category.name.toLowerCase()}.`}
           </p>
         </div>

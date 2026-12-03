@@ -2,10 +2,10 @@
 
 import * as React from 'react'
 import Link from 'next/link'
-import { GlassPanel } from '@/components/ui/glass-panel'
 
 interface SortControlsProps {
   currentSort: string
+  currentFilters?: Record<string, string>
 }
 
 const sortOptions = [
@@ -17,16 +17,21 @@ const sortOptions = [
   { value: 'horsepower_desc', label: 'Highest horsepower' },
 ]
 
-export function SortControls({ currentSort }: SortControlsProps) {
+export function SortControls({ currentSort, currentFilters }: SortControlsProps) {
   const buildUrl = (sort: string): string => {
     const params = new URLSearchParams()
+    if (currentFilters) {
+      Object.entries(currentFilters).forEach(([key, value]) => {
+        if (value) params.set(key, value)
+      })
+    }
     params.set('sort', sort)
     return `/inventory?${params.toString()}`
   }
 
   return (
-    <GlassPanel className="min-w-0 flex-1 rounded-lg border border-glassBorder px-4 py-3">
-      <span className="mr-3 text-xs font-manrope font-semibold uppercase text-[#e4e4e7]">
+    <div className="flex flex-col gap-3 border border-hairline bg-surface px-4 py-3 sm:flex-row sm:items-center">
+      <span className="text-[11px] font-medium uppercase tracking-[0.2em] text-[#e4e4e7]">
         Sort by:
       </span>
       <div className="flex gap-2 overflow-x-auto pb-1">
@@ -35,7 +40,7 @@ export function SortControls({ currentSort }: SortControlsProps) {
             key={opt.value}
             href={buildUrl(opt.value)}
             aria-current={currentSort === opt.value ? 'page' : undefined}
-            className={`rounded-md px-3 py-1.5 text-xs font-manrope transition-colors whitespace-nowrap ${
+            className={`whitespace-nowrap px-3 py-1.5 text-xs transition-colors ${
               currentSort === opt.value
                 ? 'bg-[#ffffff] font-semibold text-[#111111]'
                 : 'text-[#d4d4d8] hover:bg-white/5 hover:text-[#ffffff]'
@@ -45,6 +50,6 @@ export function SortControls({ currentSort }: SortControlsProps) {
           </Link>
         ))}
       </div>
-    </GlassPanel>
+    </div>
   )
 }

@@ -2,149 +2,107 @@
 
 import * as React from 'react'
 import Link from 'next/link'
-import { usePathname } from 'next/navigation'
-import { AnimatePresence, motion } from 'framer-motion'
-import { useSession } from '@/components/auth/session-provider'
-import { GlassPanel } from '@/components/ui/glass-panel'
+import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
 import { Menu, X } from 'lucide-react'
 
 const navLinks = [
   { href: '/', label: 'Home' },
-  { href: '/inventory', label: 'Inventory' },
-  { href: '/compare', label: 'Compare' },
-  { href: '/favorites', label: 'Favorites' },
+  { href: '/#collection', label: 'Our collection' },
+  { href: '/#about', label: 'About' },
+  { href: '/#contact', label: 'Contact' },
 ]
 
 export function Navbar() {
-  const { session } = useSession()
-  const pathname = usePathname()
   const [mobileMenuOpen, setMobileMenuOpen] = React.useState(false)
+  const [scrolled, setScrolled] = React.useState(false)
+  const reduceMotion = useReducedMotion()
 
-  const isActive = (href: string) => (href === '/' ? pathname === '/' : pathname.startsWith(href))
+  React.useEffect(() => {
+    const update = () => setScrolled(window.scrollY > 28)
+    update()
+    window.addEventListener('scroll', update, { passive: true })
+    return () => window.removeEventListener('scroll', update)
+  }, [])
 
   return (
-    <header className="sticky top-0 z-50 pt-3">
-      <div className="page-container">
-        <GlassPanel className="rounded-2xl border-glassBorder bg-primaryBg/90 shadow-pavilion">
-          <div className="flex h-14 items-center justify-between gap-4 px-4 sm:px-5">
-            <Link href="/" className="focus-ring rounded text-base font-display text-lg font-bold tracking-[0.18em] text-primaryText sm:text-xl">
-              VELOCITY
+    <header className="fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:px-6 sm:pt-5">
+      <motion.div
+        animate={{
+          backgroundColor: scrolled || mobileMenuOpen ? 'rgba(8, 8, 7, 0.82)' : 'rgba(8, 8, 7, 0.24)',
+          borderColor: scrolled || mobileMenuOpen ? 'rgba(255, 255, 255, 0.13)' : 'rgba(255, 255, 255, 0.08)',
+        }}
+        transition={{ duration: reduceMotion ? 0 : 0.35 }}
+        className="mx-auto max-w-[1500px] overflow-hidden rounded-2xl border backdrop-blur-xl"
+      >
+        <div className="flex h-16 items-center justify-between px-5 lg:px-7">
+          <Link href="/" className="group flex items-center gap-3" aria-label="Velocity home">
+            <span className="relative grid h-8 w-8 place-items-center border border-[#d6ff00]/45 text-[10px] font-bold text-[#d6ff00] transition-colors group-hover:bg-[#d6ff00] group-hover:text-black">
+              V
+              <span className="absolute -right-1 -top-1 h-1.5 w-1.5 bg-[#d6ff00]" />
+            </span>
+            <span className="font-display text-xl font-semibold uppercase tracking-[0.2em] text-white">
+              Velocity
+            </span>
+          </Link>
+
+          <nav className="hidden items-center gap-8 lg:flex" aria-label="Primary navigation">
+            {navLinks.map((link) => (
+              <Link
+                key={link.href}
+                href={link.href}
+                className="nav-line text-[11px] font-semibold uppercase tracking-[0.18em] text-white/65 transition-colors hover:text-white"
+              >
+                {link.label}
+              </Link>
+            ))}
+          </nav>
+
+          <div className="flex items-center gap-3">
+            <Link
+              href="/#collection"
+              className="hidden items-center gap-3 bg-[#d6ff00] px-5 py-3 text-[10px] font-bold uppercase tracking-[0.16em] text-black transition-colors hover:bg-white sm:inline-flex"
+            >
+              Explore collection
+              <span aria-hidden="true">↗</span>
             </Link>
-
-            <nav className="hidden items-center gap-1 lg:flex" aria-label="Primary navigation">
-              {navLinks.map((link) => (
-                <Link
-                  key={link.href}
-                  href={link.href}
-                  aria-current={isActive(link.href) ? 'page' : undefined}
-                  className={`focus-ring relative rounded-lg px-4 py-2 text-sm font-manrope transition-colors ${
-                    isActive(link.href) ? 'text-primaryText' : 'text-secondaryText hover:text-primaryText'
-                  }`}
-                >
-                  {link.label}
-                  {isActive(link.href) && (
-                    <motion.span
-                      layoutId="nav-active"
-                      className="absolute inset-x-3 -bottom-0.5 h-px bg-accentChampagne"
-                      transition={{ type: 'spring', stiffness: 360, damping: 30 }}
-                    />
-                  )}
-                </Link>
-              ))}
-            </nav>
-
-            <div className="hidden items-center gap-2 lg:flex">
-              {session ? (
-                <>
-                  <span className="max-w-40 truncate text-xs text-secondaryText">{session.user.email}</span>
-                  <button className="focus-ring rounded-lg border border-glassBorder px-3 py-2 text-xs text-secondaryText transition-colors hover:text-primaryText">
-                    Sign out
-                  </button>
-                </>
-              ) : (
-                <>
-                  <Link
-                    href="/login"
-                    className="focus-ring rounded-lg border border-glassBorder px-4 py-2 text-sm font-manrope text-primaryText transition-colors hover:bg-white/5"
-                  >
-                    Sign in
-                  </Link>
-                  <Link
-                    href="/signup"
-                    className="focus-ring rounded-lg bg-accentChampagne px-4 py-2 text-sm font-semibold text-[#241a0c] transition-colors hover:bg-[#e8cfa5]"
-                  >
-                    Create account
-                  </Link>
-                </>
-              )}
-            </div>
-
             <button
               type="button"
               onClick={() => setMobileMenuOpen((open) => !open)}
-              className="focus-ring rounded-lg p-2 text-secondaryText transition-colors hover:text-primaryText lg:hidden"
-              aria-label={mobileMenuOpen ? 'Close menu' : 'Open menu'}
+              className="grid h-11 w-11 place-items-center border border-white/15 text-white lg:hidden"
+              aria-label="Toggle navigation"
               aria-expanded={mobileMenuOpen}
             >
-              {mobileMenuOpen ? <X size={20} /> : <Menu size={20} />}
+              {mobileMenuOpen ? <X size={19} /> : <Menu size={19} />}
             </button>
           </div>
+        </div>
 
-          <AnimatePresence initial={false}>
-            {mobileMenuOpen && (
-              <motion.div
-                key="mobile-menu"
-                initial={{ height: 0, opacity: 0 }}
-                animate={{ height: 'auto', opacity: 1 }}
-                exit={{ height: 0, opacity: 0 }}
-                transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
-                className="overflow-hidden border-t border-glassBorder lg:hidden"
-              >
-                <nav className="flex flex-col gap-1 px-4 py-4" aria-label="Mobile navigation">
-                  {navLinks.map((link) => (
-                    <Link
-                      key={link.href}
-                      href={link.href}
-                      onClick={() => setMobileMenuOpen(false)}
-                      className={`focus-ring rounded-lg px-3 py-3 text-sm font-manrope transition-colors ${
-                        isActive(link.href)
-                          ? 'bg-white/5 text-primaryText'
-                          : 'text-secondaryText hover:bg-white/5 hover:text-primaryText'
-                      }`}
-                    >
-                      {link.label}
-                    </Link>
-                  ))}
-                  <div className="mt-3 grid grid-cols-2 gap-2 border-t border-glassBorder pt-4">
-                    {session ? (
-                      <button className="focus-ring col-span-2 rounded-lg border border-glassBorder px-4 py-3 text-sm text-secondaryText">
-                        Sign out
-                      </button>
-                    ) : (
-                      <>
-                        <Link
-                          href="/login"
-                          onClick={() => setMobileMenuOpen(false)}
-                          className="focus-ring rounded-lg border border-glassBorder px-4 py-3 text-center text-sm text-primaryText"
-                        >
-                          Sign in
-                        </Link>
-                        <Link
-                          href="/signup"
-                          onClick={() => setMobileMenuOpen(false)}
-                          className="focus-ring rounded-lg bg-accentChampagne px-4 py-3 text-center text-sm font-semibold text-[#241a0c]"
-                        >
-                          Create account
-                        </Link>
-                      </>
-                    )}
-                  </div>
-                </nav>
-              </motion.div>
-            )}
-          </AnimatePresence>
-        </GlassPanel>
-      </div>
+        <AnimatePresence>
+          {mobileMenuOpen && (
+            <motion.nav
+              initial={{ height: 0, opacity: 0 }}
+              animate={{ height: 'auto', opacity: 1 }}
+              exit={{ height: 0, opacity: 0 }}
+              transition={{ duration: reduceMotion ? 0 : 0.28 }}
+              className="border-t border-white/10 lg:hidden"
+            >
+              <div className="flex flex-col p-3">
+                {navLinks.map((link, index) => (
+                  <Link
+                    key={link.href}
+                    href={link.href}
+                    onClick={() => setMobileMenuOpen(false)}
+                    className="flex items-center justify-between border-b border-white/8 px-3 py-4 text-sm uppercase tracking-[0.18em] text-white/75 last:border-0"
+                  >
+                    {link.label}
+                    <span className="text-[10px] text-[#d6ff00]">0{index + 1}</span>
+                  </Link>
+                ))}
+              </div>
+            </motion.nav>
+          )}
+        </AnimatePresence>
+      </motion.div>
     </header>
   )
 }

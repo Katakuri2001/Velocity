@@ -1,19 +1,32 @@
 import { NextResponse } from 'next/server'
 import { db } from '@/lib/db'
-import { requireRole } from '@/lib/auth'
+import { requirePermission } from '@/lib/auth'
 
-export async function GET() {
+export async function GET(request: Request) {
   try {
-    await requireRole('admin')
+    await requirePermission('content:write')
 
-    const [content, settings] = await Promise.all([
-      db.query('SELECT * FROM homepage_content ORDER BY section_key ASC'),
-      db.query('SELECT * FROM showroom_settings ORDER BY key ASC'),
-    ])
+    const { searchParams } = new URL(request.url)
+    const page = parseInt(searchParams.get('page') || '1', 10)
+    const limit = parseInt(searchParams.get('limit') || '20', 10)
+    const offset = (page - 1) * limit
+
+    const content = await db.query(
+      `SELECT * FROM homepage_content ORDER BY section_key ASC LIMIT ? OFFSET ?`,
+      [limit, offset],
+    )
+
+    const countResult = await db.query<{ count: number }>(
+      'SELECT COUNT(*) as count FROM homepage_content',
+    )
+    const total = countResult.rows[0]?.count || 0
 
     return NextResponse.json({
-      homepage_content: content.rows,
-      showroom_settings: settings.rows,
+      content: content.rows,
+      total,
+      page,
+      limit,
+      totalPages: Math.ceil(total / limit),
     })
   } catch (err: any) {
     if (err.message === 'Authentication required') {
@@ -26,66 +39,71 @@ export async function GET() {
   }
 }
 
-export async function PUT(request: Request) {
+export async function POST(request: Request) {
   try {
-    await requireRole('admin')
+    await requirePermission('content:write')
 
     const body = await request.json()
-    const { section_key, title, subtitle, content: contentValue, is_active, key, value } = body
+    const { section_key, title, subtitle, content, is_active } = body
 
-    if (section_key) {
-      // Update homepage content
-      const existing = await db.get('SELECT id FROM homepage_content WHERE section_key = ?', [section_key])
-      if (!existing) {
-        return NextResponse.json({ error: 'Content section not found' }, { status: 404 })
-      }
-
-      await db.run(
-        `UPDATE homepage_content SET
-          title = COALESCE(?, title),
-          subtitle = COALESCE(?, subtitle),
-          content = COALESCE(?, content),
-          is_active = COALESCE(?, is_active),
-          updated_at = datetime('now')
-        WHERE section_key = ?`,
-        [title, subtitle, contentValue, is_active !== undefined ? (is_active ? 1 : 0) : null, section_key],
-      )
-
-      // Audit log
-      await db.run(
-        'INSERT INTO audit_logs (id, actor, action, entity_type, entity_id, details, created_at) VALUES (?, ?, ?, ?, ?, ?, datetime(\'now\'))',
-        [
-          `audit-${Date.now()}`,
-          'admin',
-          'Updated homepage content',
-          'homepage_content',
-          section_key,
-          `Updated homepage section: ${section_key}`,
-        ],
-      )
-    } else if (key) {
-      // Update showroom setting
-      await db.run(
-        `INSERT INTO showroom_settings (id, key, value, updated_at) VALUES (?, ?, ?, datetime('now'))
-         ON CONFLICT(key) DO UPDATE SET value = excluded.value, updated_at = datetime('now')`,
-        [`setting-${key}`, key, value],
-      )
-
-      // Audit log
-      await db.run(
-        'INSERT INTO audit_logs (id, actor, action, entity_type, entity_id, details, created_at) VALUES (?, ?, ?, ?, ?, ?, datetime(\'now\'))',
-        [
-          `audit-${Date.now()}`,
-          'admin',
-          'Updated showroom setting',
-          'showroom_setting',
-          key,
-          `Updated setting: ${key}`,
-        ],
-      )
-    } else {
-      return NextResponse.json({ error: 'section_key or key is required' }, { status: 400 })
+    if (!section_key) {
+      return NextResponse.json({ error: 'Section key is required' }, { status: 400 })
     }
+
+    const existing = await db.get('SELECT id FROM homepage_content WHERE section_key = ?', [section_key])
+    if (existing) {
+      return NextResponse.json({ error: 'Section key already exists' }, { status: 409 })
+    }
+
+    await db.run(
+      'INSERT INTO homepage_content (id, section_key, title, subtitle, content, is_active, created_at, updated_at) VALUES (?, ?, ?, ?, ?, ?, datetime(\'now\'), datetime(\'now\'))',
+      [`content-${Date.now()}`, section_key, title || null, subtitle || null, content || null, is_active ? 1 : 0],
+    )
+
+    // Audit log
+    await db.run(
+      'INSERT INTO audit_logs (id, actor, action, entity_type, entity_id, details, created_at) VALUES (?, ?, ?, ?, ?, ?, datetime(\'now\'))',
+      [`audit-${Date.now()}`, 'admin', 'Created content', 'homepage_content', section_key, `Created content section: ${section_key}`],
+    )
+
+    return NextResponse.json({ success: true, message: 'Content created successfully' })
+  } catch (err: any) {
+    if (err.message === 'Authentication required') {
+      return NextResponse.json({ error: 'Authentication required' }, { status: 401 })
+    }
+    if (err.message === 'Insufficient permissions') {
+      return NextResponse.json({ error: 'Insufficient permissions' }, { status: 403 })
+    }
+    return NextResponse.json({ error: 'Failed to create content' }, { status: 500 })
+  }
+}
+
+export async function PUT(
+  request: Request,
+  { params }: { params: { id: string } },
+) {
+  try {
+    await requirePermission('content:write')
+
+    const { id } = params
+    const body = await request.json()
+    const { title, subtitle, content, is_active } = body
+
+    const existing = await db.get('SELECT id FROM homepage_content WHERE id = ?', [id])
+    if (!existing) {
+      return NextResponse.json({ error: 'Content not found' }, { status: 404 })
+    }
+
+    await db.run(
+      'UPDATE homepage_content SET title = COALESCE(?, title), subtitle = COALESCE(?, subtitle), content = COALESCE(?, content), is_active = COALESCE(?, is_active), updated_at = datetime(\'now\') WHERE id = ?',
+      [title, subtitle, content, is_active ? 1 : 0, id],
+    )
+
+    // Audit log
+    await db.run(
+      'INSERT INTO audit_logs (id, actor, action, entity_type, entity_id, details, created_at) VALUES (?, ?, ?, ?, ?, ?, datetime(\'now\'))',
+      [`audit-${Date.now()}`, 'admin', 'Updated content', 'homepage_content', id, `Updated content section ${id}`],
+    )
 
     return NextResponse.json({ success: true, message: 'Content updated successfully' })
   } catch (err: any) {
@@ -96,5 +114,39 @@ export async function PUT(request: Request) {
       return NextResponse.json({ error: 'Insufficient permissions' }, { status: 403 })
     }
     return NextResponse.json({ error: 'Failed to update content' }, { status: 500 })
+  }
+}
+
+export async function DELETE(
+  request: Request,
+  { params }: { params: { id: string } },
+) {
+  try {
+    await requirePermission('content:write')
+
+    const { id } = params
+
+    const existing = await db.get('SELECT id FROM homepage_content WHERE id = ?', [id])
+    if (!existing) {
+      return NextResponse.json({ error: 'Content not found' }, { status: 404 })
+    }
+
+    await db.run('DELETE FROM homepage_content WHERE id = ?', [id])
+
+    // Audit log
+    await db.run(
+      'INSERT INTO audit_logs (id, actor, action, entity_type, entity_id, details, created_at) VALUES (?, ?, ?, ?, ?, ?, datetime(\'now\'))',
+      [`audit-${Date.now()}`, 'admin', 'Deleted content', 'homepage_content', id, `Deleted content ${id}`],
+    )
+
+    return NextResponse.json({ success: true, message: 'Content deleted successfully' })
+  } catch (err: any) {
+    if (err.message === 'Authentication required') {
+      return NextResponse.json({ error: 'Authentication required' }, { status: 401 })
+    }
+    if (err.message === 'Insufficient permissions') {
+      return NextResponse.json({ error: 'Insufficient permissions' }, { status: 403 })
+    }
+    return NextResponse.json({ error: 'Failed to delete content' }, { status: 500 })
   }
 }

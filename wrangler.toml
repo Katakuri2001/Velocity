@@ -1,12 +1,9 @@
-# Cloudflare Pages + D1 + R2 configuration
-# INACTIVE during local development — enable after Cloudflare authentication
+# Cloudflare Pages configuration
+name = "velocity"
+compatibility_date = "2026-11-09"
+account_id = "ff22774a243abe09f315f2806a5f58db"
 
-# name = "velocity"
-# compatibility_date = "2026-11-09"
-
-# [observability]
-# enabled = true
-
+# D1 database binding (exposed to code as `process.env.DB` / env.DB)
 [[d1_databases]]
 binding = "DB"
 database_name = "velocity"
@@ -16,5 +13,8 @@ database_id = "571e27e9-9d6a-4fc7-8f89-444f3748f786"
 binding = "IMAGES"
 bucket_name = "velocity-images"
 
-# [deploy]
-# manifest = "apps/web/.next"
+[deploy]
+manifest = "apps/web/.next"
+
+[observability]
+enabled = true

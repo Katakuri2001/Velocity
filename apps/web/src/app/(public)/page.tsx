@@ -1,4 +1,4 @@
-import { Hero } from '@/components/showroom/hero'
+import { CinematicShowroom } from '@/components/showroom/cinematic-showroom'
 import type { Metadata } from 'next'
 
 export const dynamic = 'force-dynamic'
@@ -24,13 +24,5 @@ export const metadata: Metadata = {
 }
 
 export default function HomePage() {
-  return (
-    <Hero
-      eyebrow="THE ART OF AUTOMOTIVE EXCELLENCE"
-      headline="BEYOND THE ORDINARY."
-      supportText="Discover an exceptional collection of automobiles, where engineering, performance, and design meet."
-      primaryCta="EXPLORE COLLECTION"
-      secondaryCta="DISCOVER OUR SHOWROOM"
-    />
-  )
+  return <CinematicShowroom />
 }

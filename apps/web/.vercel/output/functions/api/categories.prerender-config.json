@@ -1,0 +1,29 @@
+{
+  "type": "Prerender",
+  "expiration": false,
+  "group": 1,
+  "bypassToken": "9716e2f344c4416cb8fc79310b2297d7",
+  "experimentalBypassFor": [
+    {
+      "type": "header",
+      "key": "Next-Action"
+    },
+    {
+      "type": "header",
+      "key": "content-type",
+      "value": "multipart/form-data;.*"
+    }
+  ],
+  "fallback": {
+    "type": "FileFsRef",
+    "mode": 33188,
+    "contentType": "application/json",
+    "fsPath": "categories.prerender-fallback.body"
+  },
+  "initialHeaders": {
+    "content-type": "application/json",
+    "x-next-cache-tags": "_N_T_/layout,_N_T_/api/layout,_N_T_/api/categories/layout,_N_T_/api/categories/route,_N_T_/api/categories",
+    "vary": "RSC, Next-Router-State-Tree, Next-Router-Prefetch"
+  },
+  "allowQuery": []
+}

@@ -6,8 +6,15 @@ export async function GET(request: Request) {
   const manufacturer = searchParams.get('manufacturer') || undefined
   const category = searchParams.get('category') || undefined
   const availability = searchParams.get('availability') || undefined
+  const year = searchParams.get('year') || undefined
   const minPrice = searchParams.get('minPrice') || undefined
   const maxPrice = searchParams.get('maxPrice') || undefined
+  const minHorsepower = searchParams.get('minHorsepower') || undefined
+  const maxHorsepower = searchParams.get('maxHorsepower') || undefined
+  const maxMileage = searchParams.get('maxMileage') || undefined
+  const transmission = searchParams.get('transmission') || undefined
+  const fuel = searchParams.get('fuel') || undefined
+  const drivetrain = searchParams.get('drivetrain') || undefined
   const sort = searchParams.get('sort') || 'latest'
   const page = parseInt(searchParams.get('page') || '1', 10)
   const limit = parseInt(searchParams.get('limit') || '12', 10)
@@ -31,6 +38,10 @@ export async function GET(request: Request) {
     conditions.push(`availability = ?`)
     params.push(availability)
   }
+  if (year) {
+    conditions.push(`year = ?`)
+    params.push(Number(year))
+  }
   if (minPrice) {
     conditions.push(`price >= ?`)
     params.push(parseFloat(minPrice))
@@ -39,15 +50,40 @@ export async function GET(request: Request) {
     conditions.push(`price <= ?`)
     params.push(parseFloat(maxPrice))
   }
+  if (minHorsepower) {
+    conditions.push(`horsepower >= ?`)
+    params.push(parseFloat(minHorsepower))
+  }
+  if (maxHorsepower) {
+    conditions.push(`horsepower <= ?`)
+    params.push(parseFloat(maxHorsepower))
+  }
+  if (maxMileage) {
+    conditions.push(`mileage <= ?`)
+    params.push(parseFloat(maxMileage))
+  }
+  if (transmission) {
+    conditions.push(`transmission = ?`)
+    params.push(transmission)
+  }
+  if (fuel) {
+    conditions.push(`fuel_type = ?`)
+    params.push(fuel)
+  }
+  if (drivetrain) {
+    conditions.push(`drivetrain = ?`)
+    params.push(drivetrain)
+  }
 
   const whereClause = conditions.length > 0 ? `WHERE ${conditions.join(' AND ')}` : ''
 
-  // Count total
-  const countResult = await db.query<{ count: number }>(
-    `SELECT COUNT(*) as count FROM vehicles ${whereClause}`,
+  // Count total (COUNT(*) not supported by in-memory DB adapter;
+  // select matching IDs and count rows instead)
+  const countResult = await db.query(
+    `SELECT id FROM vehicles ${whereClause}`,
     params,
   )
-  const total = countResult.rows[0]?.count || 0
+  const total = countResult.rows.length
 
   // Sort
   let orderBy = 'ORDER BY created_at DESC'
@@ -84,11 +120,30 @@ export async function GET(request: Request) {
     image_url: primaryImages[String(v.id)] || undefined,
   }))
 
-  return NextResponse.json({
-    vehicles: vehiclesWithImages,
-    total,
-    page,
-    limit,
-    totalPages: Math.ceil(total / limit),
-  })
+  const yearsResult = await db.query<{ year: number }>(
+    'SELECT year FROM vehicles WHERE is_demo = 0 ORDER BY year DESC',
+  )
+  const years = Array.from(
+    new Set(
+      yearsResult.rows
+        .map((r) => Number(r.year))
+        .filter((y) => Number.isFinite(y)),
+    ),
+  ).sort((a, b) => b - a)
+
+  return NextResponse.json(
+    {
+      vehicles: vehiclesWithImages,
+      years,
+      total,
+      page,
+      limit,
+      totalPages: Math.ceil(total / limit),
+    },
+    {
+      headers: {
+        'Cache-Control': 'public, max-age=300, stale-while-revalidate=60',
+      },
+    },
+  )
 }

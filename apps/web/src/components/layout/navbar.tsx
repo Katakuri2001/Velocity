@@ -6,6 +6,7 @@ import { usePathname } from 'next/navigation'
 import { AnimatePresence, motion } from 'framer-motion'
 import { GlassPanel } from '@/components/ui/glass-panel'
 import { Menu, X } from 'lucide-react'
+import { VoiceToggle } from './voice-toggle'
 
 const navLinks = [
   { href: '/', label: 'Home' },
@@ -51,6 +52,16 @@ export function Navbar() {
               ))}
             </nav>
 
+            <div className="hidden items-center gap-2 lg:flex">
+              <VoiceToggle />
+              <Link
+                href="/inventory/ferrari-sf90#enquiry"
+                className="focus-ring rounded-lg bg-accentChampagne px-4 py-2 text-sm font-semibold text-[#241a0c] transition-colors hover:bg-[#e8cfa5]"
+              >
+                Enquire
+              </Link>
+            </div>
+
             <button
               type="button"
               onClick={() => setMobileMenuOpen((open) => !open)}
@@ -87,6 +98,18 @@ export function Navbar() {
                       {link.label}
                     </Link>
                   ))}
+                  <div className="mt-3 flex items-center gap-2 border-t border-glassBorder pt-4">
+                    <VoiceToggle />
+                  </div>
+                  <div className="grid grid-cols-2 gap-2">
+                    <Link
+                      href="/inventory/ferrari-sf90#enquiry"
+                      onClick={() => setMobileMenuOpen(false)}
+                      className="focus-ring col-span-2 rounded-lg bg-accentChampagne px-4 py-3 text-center text-sm font-semibold text-[#241a0c]"
+                    >
+                      Enquire
+                    </Link>
+                  </div>
                 </nav>
               </motion.div>
             )}

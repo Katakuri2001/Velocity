@@ -2,251 +2,145 @@
 
 import * as React from 'react'
 import Link from 'next/link'
-import { useRouter } from 'next/navigation'
-import { Button } from '@/components/ui/button'
-import { GlassPanel } from '@/components/ui/glass-panel'
 
 interface FilterSidebarProps {
   manufacturers: any[]
   categories: any[]
-  years: number[]
   selectedManufacturer: string
   selectedCategory: string
   selectedAvailability: string
-  selectedYear: string
   minPrice: string
   maxPrice: string
-  minHorsepower: string
-  maxHorsepower: string
-  maxMileage: string
-  selectedTransmission: string
-  selectedFuel: string
-  selectedDrivetrain: string
 }
-
-const TRANSMISSION_OPTIONS = ['Automatic', 'Manual', 'CVT', 'DCT', 'Electric', 'Hybrid']
-const FUEL_OPTIONS = ['Petrol', 'Diesel', 'Electric', 'Hybrid', 'Diesel Hybrid', 'Hydrogen']
-const DRIVETRAIN_OPTIONS = ['FWD', 'RWD', 'AWD', 'eAWD', '4WD']
 
 export function FilterSidebar({
   manufacturers,
   categories,
-  years,
   selectedManufacturer,
   selectedCategory,
   selectedAvailability,
-  selectedYear,
   minPrice,
   maxPrice,
-  minHorsepower,
-  maxHorsepower,
-  maxMileage,
-  selectedTransmission,
-  selectedFuel,
-  selectedDrivetrain,
 }: FilterSidebarProps) {
-  const router = useRouter()
   const [expanded, setExpanded] = React.useState(true)
 
-  const buildUrl = (overrides: Record<string, string | undefined>): string => {
+  React.useEffect(() => {
+    if (window.innerWidth < 1024) setExpanded(false)
+  }, [])
+
+  const buildUrl = (overrides: Record<string, string>): string => {
     const params = new URLSearchParams()
-    const values: Record<string, string | undefined> = {
-      manufacturer: selectedManufacturer,
-      category: selectedCategory,
-      availability: selectedAvailability,
-      year: selectedYear,
-      minPrice,
-      maxPrice,
-      minHorsepower,
-      maxHorsepower,
-      maxMileage,
-      transmission: selectedTransmission,
-      fuel: selectedFuel,
-      drivetrain: selectedDrivetrain,
-    }
-    Object.entries({ ...values, ...overrides }).forEach(([key, value]) => {
-      if (value !== undefined && value !== '') params.set(key, value)
-    })
-    const qs = params.toString()
-    return qs ? `/inventory?${qs}` : '/inventory'
+    if (overrides.manufacturer !== undefined) params.set('manufacturer', overrides.manufacturer)
+    if (overrides.category !== undefined) params.set('category', overrides.category)
+    if (overrides.availability !== undefined) params.set('availability', overrides.availability)
+    if (overrides.minPrice !== undefined) params.set('minPrice', overrides.minPrice)
+    if (overrides.maxPrice !== undefined) params.set('maxPrice', overrides.maxPrice)
+    return `/inventory?${params.toString()}`
   }
 
-  const applyParams = (overrides: Record<string, string | undefined>) => {
-    router.push(buildUrl(overrides))
-  }
-
-  const handleClearAll = () => {
-    router.push('/inventory')
-  }
-
-  const renderSelect = (
-    label: string,
-    value: string,
-    options: string[],
-    key: string,
-  ) => (
-    <div>
-      <h3 className="text-xs font-manrope font-semibold text-secondaryText mb-3 uppercase">{label}</h3>
-      <select
-        value={value}
-        onChange={(e) => applyParams({ [key]: e.target.value || undefined })}
-        className="w-full px-3 py-2 rounded-md bg-white/5 border glass-border text-sm text-primaryText focus:outline-none focus:border-accent-electric-blue"
-      >
-        <option value="">Any</option>
-        {options.map((opt) => (
-          <option key={opt} value={opt}>{opt}</option>
-        ))}
-      </select>
-    </div>
-  )
-
-  const renderNumberInput = (
-    label: string,
-    value: string,
-    key: 'minPrice' | 'maxPrice' | 'minHorsepower' | 'maxHorsepower' | 'maxMileage',
-    placeholder: string,
-  ) => (
-    <div className="flex flex-col gap-1">
-      <label className="text-xs text-secondaryText font-manrope">{label}</label>
-      <input
-        type="number"
-        min={0}
-        className="px-3 py-2 rounded-md bg-white/5 border glass-border text-sm text-primaryText focus:outline-none focus:border-accent-electric-blue"
-        value={value}
-        onChange={(e) => applyParams({ [key]: e.target.value || undefined })}
-        placeholder={placeholder}
-      />
-    </div>
+  const filterLink = (href: string, active: boolean, label: string) => (
+    <Link
+      key={`${href}-${label}`}
+      href={href}
+      className={`focus-ring flex items-center justify-between px-3 py-2 text-sm transition-colors duration-300 ${
+        active ? 'text-gold' : 'text-muted hover:text-primary'
+      }`}
+    >
+      <span>{label}</span>
+      {active && <span className="text-xs text-gold" aria-hidden="true">—</span>}
+    </Link>
   )
 
   return (
-    <GlassPanel className="rounded-lg p-5 border glass-border">
-      <div className="flex items-center justify-between mb-4">
-        <h2 className="font-manrope font-semibold text-primaryText text-sm uppercase tracking-wider">
-          Filters
-        </h2>
-        <Button
-          variant="ghost"
-          size="sm"
-          onClick={() => setExpanded(!expanded)}
-          className="text-secondaryText hover:text-primaryText"
+    <div className="border border-hairline bg-ink">
+      <div className="flex items-center justify-between border-b border-hairline px-5 py-4">
+        <h2 className="eyebrow">Filters</h2>
+        <button
+          type="button"
+          onClick={() => setExpanded((value) => !value)}
+          className="focus-ring text-[11px] uppercase tracking-[0.2em] text-muted transition-colors hover:text-primary lg:hidden"
         >
-          {expanded ? 'Collapse' : 'Expand'}
-        </Button>
+          {expanded ? 'Hide' : 'Show'}
+        </button>
       </div>
 
-      {!expanded ? null : (
-        <div className="space-y-6">
-          {/* Manufacturer */}
+      <div className={`${expanded ? 'block' : 'hidden'} px-5 py-6 lg:block`}>
+        <div className="space-y-8">
           <div>
-            <h3 className="text-xs font-manrope font-semibold text-secondaryText mb-3 uppercase">
-              Manufacturer
-            </h3>
-            <div className="space-y-2">
-              {manufacturers.map((m) => (
-                <Link
-                  key={m.id}
-                  href={buildUrl({ manufacturer: selectedManufacturer === m.id ? undefined : m.id })}
-                  className={`flex items-center justify-between px-3 py-2 rounded-md text-sm font-manrope transition-colors ${
-                    selectedManufacturer === m.id
-                      ? 'bg-white/5 text-accent-electric-blue'
-                      : 'text-secondaryText hover:bg-white/5'
-                  }`}
-                >
-                  <span>{m.name}</span>
-                  {selectedManufacturer === m.id && <span className="text-xs">✓</span>}
-                </Link>
-              ))}
+            <h3 className="text-[11px] uppercase tracking-[0.2em] text-muted/70">Manufacturer</h3>
+            <div className="mt-3 space-y-0.5">
+              {manufacturers.map((m) =>
+                filterLink(
+                  buildUrl({ manufacturer: selectedManufacturer === m.id ? '' : m.id }),
+                  selectedManufacturer === m.id,
+                  m.name,
+                ),
+              )}
             </div>
           </div>
 
-          {/* Category */}
           <div>
-            <h3 className="text-xs font-manrope font-semibold text-secondaryText mb-3 uppercase">
-              Category
-            </h3>
-            <div className="space-y-2">
-              {categories.map((c) => (
-                <Link
-                  key={c.id}
-                  href={buildUrl({ category: selectedCategory === c.id ? undefined : c.id })}
-                  className={`flex items-center justify-between px-3 py-2 rounded-md text-sm font-manrope transition-colors ${
-                    selectedCategory === c.id
-                      ? 'bg-white/5 text-accent-electric-blue'
-                      : 'text-secondaryText hover:bg-white/5'
-                  }`}
-                >
-                  <span>{c.name}</span>
-                  {selectedCategory === c.id && <span className="text-xs">✓</span>}
-                </Link>
-              ))}
+            <h3 className="text-[11px] uppercase tracking-[0.2em] text-muted/70">Category</h3>
+            <div className="mt-3 space-y-0.5">
+              {categories.map((c) =>
+                filterLink(
+                  buildUrl({ category: selectedCategory === c.id ? '' : c.id }),
+                  selectedCategory === c.id,
+                  c.name,
+                ),
+              )}
             </div>
           </div>
 
-          {/* Condition */}
           <div>
-            <h3 className="text-xs font-manrope font-semibold text-secondaryText mb-3 uppercase">
-              Condition
-            </h3>
-            <div className="space-y-2">
-              {['new', 'used', 'certified'].map((cond) => (
-                <Link
-                  key={cond}
-                  href={buildUrl({ availability: selectedAvailability === cond ? undefined : cond })}
-                  className={`flex items-center justify-between px-3 py-2 rounded-md text-sm font-manrope transition-colors ${
-                    selectedAvailability === cond
-                      ? 'bg-white/5 text-accent-electric-blue'
-                      : 'text-secondaryText hover:bg-white/5'
-                  }`}
-                >
-                  <span>{cond.charAt(0).toUpperCase() + cond.slice(1)}</span>
-                  {selectedAvailability === cond && <span className="text-xs">✓</span>}
-                </Link>
-              ))}
+            <h3 className="text-[11px] uppercase tracking-[0.2em] text-muted/70">Condition</h3>
+            <div className="mt-3 space-y-0.5">
+              {['new', 'used', 'certified'].map((cond) =>
+                filterLink(
+                  buildUrl({ availability: selectedAvailability === cond ? '' : cond }),
+                  selectedAvailability === cond,
+                  cond.charAt(0).toUpperCase() + cond.slice(1),
+                ),
+              )}
             </div>
           </div>
 
-          {/* Year */}
-          {renderSelect('Year', selectedYear, years.map((y) => String(y)), 'year')}
-
-          {/* Price range */}
           <div>
-            <h3 className="text-xs font-manrope font-semibold text-secondaryText mb-3 uppercase">
-              Price
-            </h3>
-            <div className="grid grid-cols-2 gap-4">
-              {renderNumberInput('Min', minPrice, 'minPrice', '0')}
-              {renderNumberInput('Max', maxPrice, 'maxPrice', 'Any max')}
+            <h3 className="text-[11px] uppercase tracking-[0.2em] text-muted/70">Price</h3>
+            <div className="mt-3 grid grid-cols-2 gap-3">
+              <div className="flex flex-col gap-2">
+                <label htmlFor="min-price" className="text-xs text-muted">Min</label>
+                <input
+                  id="min-price"
+                  type="number"
+                  className="border border-hairline bg-surface px-3 py-2 text-sm text-primary outline-none transition-colors focus:border-gold/60"
+                  value={minPrice}
+                  readOnly
+                  placeholder="—"
+                />
+              </div>
+              <div className="flex flex-col gap-2">
+                <label htmlFor="max-price" className="text-xs text-muted">Max</label>
+                <input
+                  id="max-price"
+                  type="number"
+                  className="border border-hairline bg-surface px-3 py-2 text-sm text-primary outline-none transition-colors focus:border-gold/60"
+                  value={maxPrice}
+                  readOnly
+                  placeholder="—"
+                />
+              </div>
             </div>
           </div>
 
-          {/* Horsepower */}
-          <div>
-            <h3 className="text-xs font-manrope font-semibold text-secondaryText mb-3 uppercase">
-              Horsepower
-            </h3>
-            <div className="grid grid-cols-2 gap-4">
-              {renderNumberInput('Min', minHorsepower, 'minHorsepower', '0')}
-              {renderNumberInput('Max', maxHorsepower, 'maxHorsepower', 'Any max')}
-            </div>
-          </div>
-
-          {/* Mileage */}
-          {renderNumberInput('Max mileage', maxMileage, 'maxMileage', 'Any max')}
-
-          {/* Transmission / Fuel / Drivetrain */}
-          <div className="grid grid-cols-1 gap-4">
-            {renderSelect('Transmission', selectedTransmission, TRANSMISSION_OPTIONS, 'transmission')}
-            {renderSelect('Fuel', selectedFuel, FUEL_OPTIONS, 'fuel')}
-            {renderSelect('Drivetrain', selectedDrivetrain, DRIVETRAIN_OPTIONS, 'drivetrain')}
-          </div>
-
-          {/* Clear all */}
-          <Button variant="outline" size="sm" className="w-full" onClick={handleClearAll}>
+          <Link
+            href="/inventory"
+            className="focus-ring inline-block border-b border-hairline pb-1 text-[11px] uppercase tracking-[0.2em] text-muted transition-colors duration-300 hover:border-gold hover:text-primary"
+          >
             Clear all filters
-          </Button>
+          </Link>
         </div>
-      )}
-    </GlassPanel>
+      </div>
+    </div>
   )
 }

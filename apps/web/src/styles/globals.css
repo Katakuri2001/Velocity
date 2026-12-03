@@ -4,19 +4,19 @@
 
 @layer base {
   :root {
-    --color-primary-bg: #08090B;
-    --color-secondary-bg: #101216;
-    --color-elevated-surface: rgba(255, 255, 255, 0.055);
-    --color-glass-border: rgba(255, 255, 255, 0.12);
-    --color-primary-text: #F5F5F5;
-    --color-secondary-text: #C9CCD2;
-    --color-accent-champagne: #C5B39E;
-    --color-accent-electric-blue: #D6FF00;
+    --color-primary-bg: #050505;
+    --color-secondary-bg: #0b0b0c;
+    --color-elevated-surface: rgba(255, 255, 255, 0.04);
+    --color-glass-border: rgba(201, 168, 106, 0.18);
+    --color-primary-text: #F2EFE9;
+    --color-secondary-text: #A6A39C;
+    --color-accent-champagne: #c9a86a;
+    --color-accent-electric-blue: #98BFFF;
 
     --font-inter: 'Inter', system-ui, sans-serif;
     --font-manrope: 'Manrope', system-ui, sans-serif;
     --font-space-grotesk: 'Space Grotesk', system-ui, monospace;
-    --font-display: 'Barlow Condensed', 'Arial Narrow', sans-serif;
+    --font-display: var(--font-playfair), 'Playfair Display', Georgia, serif;
   }
 
   * {
@@ -33,13 +33,6 @@
     margin: 0;
     min-height: 100vh;
     overflow-x: hidden;
-    font-family: var(--font-inter);
-    -webkit-font-smoothing: antialiased;
-  }
-
-  ::selection {
-    background: #d6ff00;
-    color: #050505;
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -52,32 +45,6 @@
       scroll-behavior: auto !important;
     }
   }
-}
-
-/* Hero section cinematic keyframes */
-@keyframes heroPushIn {
-  0% { transform: scale(1); }
-  100% { transform: scale(1.04); }
-}
-
-@keyframes heroDrift1 {
-  0% { transform: translate(0, 0); }
-  100% { transform: translate(25px, -15px); }
-}
-
-@keyframes heroDrift2 {
-  0% { transform: translate(0, 0); }
-  100% { transform: translate(-20px, 15px); }
-}
-
-@keyframes heroFadeIn {
-  0% { opacity: 0; transform: scale(1); }
-  100% { opacity: 0.9; transform: scale(1.02); }
-}
-
-@keyframes heroFadeUp {
-  0% { opacity: 0; transform: translateY(30px); }
-  100% { opacity: 1; transform: translateY(0); }
 }
 
 @layer components {
@@ -118,60 +85,70 @@
 }
 
 @layer utilities {
-  .section-kicker {
-    @apply text-[10px] font-bold uppercase tracking-[0.28em] text-[#d6ff00];
-  }
-
-  .section-title {
-    @apply font-display text-6xl font-medium uppercase leading-[0.84] tracking-[-0.045em] sm:text-8xl lg:text-9xl;
-  }
-
-  .text-stroke {
-    color: transparent;
-    -webkit-text-stroke: 1px rgba(255, 255, 255, 0.42);
-  }
-
-  .form-label {
-    @apply block text-[9px] font-bold uppercase tracking-[0.2em] text-white/60;
-  }
-
-  .nav-line {
-    position: relative;
-  }
-
-  .nav-line::after {
-    background: #d6ff00;
-    bottom: -8px;
-    content: '';
-    height: 1px;
-    left: 0;
-    position: absolute;
-    transform: scaleX(0);
-    transform-origin: right;
-    transition: transform 300ms ease;
+  .page-container {
     width: 100%;
+    max-width: 80rem;
+    margin-inline: auto;
+    padding-inline: 1.25rem;
   }
 
-  .nav-line:hover::after {
-    transform: scaleX(1);
-    transform-origin: left;
+  @media (min-width: 640px) {
+    .page-container {
+      padding-inline: 2rem;
+    }
   }
 
-  .cinematic-grain {
-    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.95' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.12'/%3E%3C/svg%3E");
-    mix-blend-mode: soft-light;
+  @media (min-width: 1024px) {
+    .page-container {
+      padding-inline: 3rem;
+    }
   }
 
-  .vehicle-card::after {
-    border: 1px solid rgba(255, 255, 255, 0);
+  .card-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.25rem;
+  }
+
+  @media (min-width: 640px) {
+    .card-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.5rem;
+    }
+  }
+
+  @media (min-width: 1280px) {
+    .card-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  .spotlight-card {
+    position: relative;
+    isolation: isolate;
+  }
+
+  .spotlight-card::before {
     content: '';
-    inset: 0;
-    pointer-events: none;
     position: absolute;
-    transition: border-color 500ms ease;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    background: radial-gradient(
+      420px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+      rgba(216, 185, 138, 0.13),
+      transparent 45%
+    );
+    opacity: 0;
+    transition: opacity 300ms ease;
   }
 
-  .vehicle-card:hover::after {
-    border-color: rgba(214, 255, 0, 0.34);
+  .spotlight-card:hover::before {
+    opacity: 1;
+  }
+
+  .focus-ring:focus-visible {
+    outline: 2px solid var(--color-accent-champagne);
+    outline-offset: 3px;
   }
 }

@@ -1,6 +1,7 @@
 'use client'
 
 import * as React from 'react'
+import { GlassPanel } from '@/components/ui/glass-panel'
 
 interface ViewModeToggleProps {
   mode?: 'grid' | 'list'
@@ -9,26 +10,26 @@ interface ViewModeToggleProps {
 
 export function ViewModeToggle({ mode: controlledMode, onModeChange }: ViewModeToggleProps) {
   const [internalMode, setInternalMode] = React.useState<'grid' | 'list'>('grid')
+
   const mode = controlledMode ?? internalMode
 
-  const select = (next: 'grid' | 'list') => {
-    if (controlledMode === undefined) setInternalMode(next)
+  const setMode = (next: 'grid' | 'list') => {
+    setInternalMode(next)
     onModeChange?.(next)
   }
 
-  // Contrast values are deliberately unchanged from PR #2 — do not regress.
-  const baseButton = 'px-3 py-1.5 text-xs font-medium transition-colors border'
+  const baseButton = 'px-3 py-1.5 rounded-md text-xs font-manrope font-semibold transition-colors border'
 
   return (
-    <div className="flex items-center gap-3 border border-hairline bg-surface px-4 py-3">
-      <span className="text-[11px] font-medium uppercase tracking-[0.2em] text-[#a1a1aa]">
+    <GlassPanel className="rounded-lg px-4 py-3 border glass-border flex items-center gap-3">
+      <span className="text-xs font-manrope font-semibold text-[#a1a1aa] uppercase">
         View:
       </span>
-      <div className="flex gap-0.5 bg-[#1f1f1f]">
+      <div className="flex bg-white/5 rounded-md p-0.5">
         <button
           type="button"
           aria-pressed={mode === 'grid'}
-          onClick={() => select('grid')}
+          onClick={() => setMode('grid')}
           className={`${baseButton} ${
             mode === 'grid'
               ? 'border-transparent bg-[#ffffff] text-[#111111]'
@@ -40,7 +41,7 @@ export function ViewModeToggle({ mode: controlledMode, onModeChange }: ViewModeT
         <button
           type="button"
           aria-pressed={mode === 'list'}
-          onClick={() => select('list')}
+          onClick={() => setMode('list')}
           className={`${baseButton} ${
             mode === 'list'
               ? 'border-transparent bg-[#ffffff] text-[#111111]'
@@ -50,6 +51,6 @@ export function ViewModeToggle({ mode: controlledMode, onModeChange }: ViewModeT
           List
         </button>
       </div>
-    </div>
+    </GlassPanel>
   )
 }

@@ -1,4 +1,12 @@
-import { CinematicShowroom } from '@/components/showroom/cinematic-showroom'
+import { Hero } from '@/components/showroom/hero'
+import { ShowroomSection } from '@/components/showroom/showroom-section'
+import {
+  DetailSection,
+  FooterCloser,
+  IvorySection,
+  NumberedCards,
+} from '@/components/showroom/cinematic-sections'
+import { IntroOverlay } from '@/components/intro/intro-overlay'
 import type { Metadata } from 'next'
 
 export const dynamic = 'force-dynamic'
@@ -24,5 +32,15 @@ export const metadata: Metadata = {
 }
 
 export default function HomePage() {
-  return <CinematicShowroom />
+  return (
+    <>
+      <IntroOverlay />
+      <Hero />
+      <ShowroomSection />
+      <DetailSection />
+      <IvorySection />
+      <NumberedCards />
+      <FooterCloser />
+    </>
+  )
 }

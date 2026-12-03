@@ -1,13 +1,13 @@
 import { NextResponse } from 'next/server'
 import { db } from '@/lib/db'
-import { requireRole } from '@/lib/auth'
+import { requirePermission } from '@/lib/auth'
 
 export async function GET(
   request: Request,
   { params }: { params: { id: string } },
 ) {
   try {
-    await requireRole('admin')
+    await requirePermission('manufacturers:read')
 
     const { id } = params
 
@@ -37,7 +37,7 @@ export async function PUT(
   { params }: { params: { id: string } },
 ) {
   try {
-    await requireRole('admin')
+    await requirePermission('manufacturers:write')
 
     const { id } = params
     const body = await request.json()
@@ -89,7 +89,7 @@ export async function DELETE(
   { params }: { params: { id: string } },
 ) {
   try {
-    await requireRole('admin')
+    await requirePermission('manufacturers:write')
 
     const { id } = params
 

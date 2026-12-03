@@ -7,7 +7,7 @@ export const designTokens = {
     primaryText: '#F5F5F5',
     secondaryText: '#A3A6AC',
     accentChampagne: '#C5B39E',
-    accentElectricBlue: '#3B82F6',
+    accentElectricBlue: '#D6FF00',
   } as const,
   fonts: {
     sans: 'var(--font-inter)',

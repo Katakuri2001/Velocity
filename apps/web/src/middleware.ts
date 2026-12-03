@@ -1,18 +1,19 @@
 import { NextResponse } from 'next/server'
 import type { NextRequest } from 'next/server'
+import { SESSION_COOKIE, verifySessionToken } from '@/lib/session-token'
 
 const ADMIN_ROUTE_PREFIX = '/admin'
 
-export function middleware(request: NextRequest) {
+export async function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl
+  if (!pathname.startsWith(ADMIN_ROUTE_PREFIX)) return NextResponse.next()
 
-  // Protect admin routes
-  if (pathname.startsWith(ADMIN_ROUTE_PREFIX)) {
-    const sessionCookie = request.cookies.get('velocity_session')
-    if (!sessionCookie) {
-      const loginUrl = new URL('/login', request.url)
-      return NextResponse.redirect(loginUrl)
-    }
+  const token = request.cookies.get(SESSION_COOKIE)?.value
+  if (!token) return NextResponse.redirect(new URL('/login', request.url))
+
+  const payload = await verifySessionToken(token)
+  if (!payload || payload.role !== 'admin') {
+    return NextResponse.redirect(new URL('/', request.url))
   }
 
   return NextResponse.next()

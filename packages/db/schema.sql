@@ -21,6 +21,15 @@ CREATE TABLE IF NOT EXISTS users (
   updated_at TEXT NOT NULL DEFAULT (datetime('now'))
 );
 
+-- Sessions (signed tokens stored as hashes, never plaintext)
+CREATE TABLE IF NOT EXISTS sessions (
+  id TEXT PRIMARY KEY DEFAULT (lower(hex(randomblob(16)))),
+  token_hash TEXT NOT NULL UNIQUE,
+  user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  expires_at TEXT NOT NULL,
+  created_at TEXT NOT NULL DEFAULT (datetime('now'))
+);
+
 -- Manufacturers (extensible without code changes)
 CREATE TABLE IF NOT EXISTS manufacturers (
   id TEXT PRIMARY KEY DEFAULT (lower(hex(randomblob(16)))),

@@ -8,20 +8,24 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        primaryBg: '#08090B',
-        secondaryBg: '#101216',
-        elevatedSurface: 'rgba(255, 255, 255, 0.055)',
-        glassBorder: 'rgba(255, 255, 255, 0.12)',
-        primaryText: '#F5F5F5',
-        secondaryText: '#A3A6AC',
-        accentChampagne: '#C5B39E',
-        accentElectricBlue: '#3B82F6',
+        primaryBg: '#050505',
+        secondaryBg: '#0b0b0c',
+        elevatedSurface: 'rgba(255, 255, 255, 0.04)',
+        glassBorder: 'rgba(201, 168, 106, 0.18)',
+        primaryText: '#F2EFE9',
+        ivory: '#F5F0E8',
+        card: '#141414',
+        hairline: '#262626',
+        foil: '#c9a86a',
+        secondaryText: '#A6A39C',
+        accentChampagne: '#c9a86a',
+        accentElectricBlue: '#98BFFF',
       },
       fontFamily: {
         sans: ['var(--font-inter)', 'sans-serif'],
         manrope: ['var(--font-manrope)', 'sans-serif'],
         space: ['var(--font-space-grotesk)', 'monospace'],
-        display: ['var(--font-display)', 'serif'],
+        display: ['var(--font-playfair)', 'Playfair Display', 'serif'],
       },
       animation: {
         'fade-in': 'fadeIn 0.6s ease-out forwards',
@@ -50,6 +54,12 @@ const config: Config = {
       },
       backdropBlur: {
         xs: '2px',
+      },
+      boxShadow: {
+        pavilion: '0 24px 70px rgba(0, 0, 0, 0.55)',
+      },
+      maxWidth: {
+        shell: '1280px',
       },
     },
   },

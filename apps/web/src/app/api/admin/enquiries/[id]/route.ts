@@ -1,13 +1,40 @@
 import { NextResponse } from 'next/server'
 import { db } from '@/lib/db'
-import { requireRole } from '@/lib/auth'
+import { requirePermission } from '@/lib/auth'
+
+export async function GET(
+  request: Request,
+  { params }: { params: { id: string } },
+) {
+  try {
+    await requirePermission('enquiries:read')
+
+    const { id } = params
+    const enquiry = await db.get(
+      'SELECT * FROM enquiries WHERE id = ?',
+      [id],
+    )
+    if (!enquiry) {
+      return NextResponse.json({ error: 'Enquiry not found' }, { status: 404 })
+    }
+    return NextResponse.json({ enquiry })
+  } catch (err: any) {
+    if (err.message === 'Authentication required') {
+      return NextResponse.json({ error: 'Authentication required' }, { status: 401 })
+    }
+    if (err.message === 'Insufficient permissions') {
+      return NextResponse.json({ error: 'Insufficient permissions' }, { status: 403 })
+    }
+    return NextResponse.json({ error: 'Failed to fetch enquiry' }, { status: 500 })
+  }
+}
 
 export async function PUT(
   request: Request,
   { params }: { params: { id: string } },
 ) {
   try {
-    await requireRole('admin')
+    await requirePermission('enquiries:write')
 
     const { id } = params
     const body = await request.json()

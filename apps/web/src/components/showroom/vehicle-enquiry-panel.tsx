@@ -24,11 +24,41 @@ export function VehicleEnquiryPanel({ vehicle }: VehicleEnquiryPanelProps) {
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault()
     setSubmitting(true)
-    // Simulate submission
-    setTimeout(() => {
-      setSubmitting(false)
-      alert('Enquiry submitted successfully. Our team will contact you shortly.')
-    }, 1000)
+    const formData = new FormData(e.currentTarget as HTMLFormElement)
+    const body = {
+      name: formData.get('name'),
+      email: formData.get('email'),
+      phone: formData.get('phone'),
+      vehicle_id: vehicle.id,
+      preferred_contact: 'email',
+      message: formData.get('message'),
+    }
+    fetch('/api/enquiries', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(body),
+    })
+      .then(async (res) => {
+        if (res.ok) {
+          setSubmitting(false)
+          setFormData({
+            name: '',
+            phone: '',
+            email: '',
+            message: '',
+            testDrive: false,
+          })
+          alert('Enquiry submitted successfully. Our team will contact you shortly.')
+        } else {
+          const err = await res.json()
+          setSubmitting(false)
+          alert(err.error || 'Failed to submit enquiry. Please try again.')
+        }
+      })
+      .catch(() => {
+        setSubmitting(false)
+        alert('Failed to submit enquiry. Please try again.')
+      })
   }
 
   return (

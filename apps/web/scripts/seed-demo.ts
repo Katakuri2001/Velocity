@@ -1,12 +1,16 @@
 /**
  * Demo data seed script.
  * Inserts demo manufacturers, categories, vehicles, images, and specifications
- * into the local database. All vehicles are flagged with is_demo = 1.
+ * into the database. All vehicles are flagged with is_demo = 1.
+ *
+ * Works with both the in-memory development adapter and Cloudflare D1.
+ * Idempotent: safe to re-run; existing rows are not duplicated.
  *
  * Usage: npx tsx scripts/seed-demo.ts
  */
 
 import { db } from '../src/lib/db'
+import { isSeeded } from '../src/lib/seed'
 
 const DEMO_MANUFACTURERS = [
   { name: 'Porsche', slug: 'porsche', logo_url: '/images/manufacturers/porsche.svg', description: 'German sports car manufacturer' },
@@ -254,47 +258,98 @@ const DEMO_VEHICLES = [
   },
 ]
 
+/**
+ * Insert a row, returning its id. Uses `lastInsertRowid` from the run result
+ * (works with both in-memory and D1 adapters). Falls back to a generated id
+ * if the adapter doesn't return one.
+ */
+async function insertAndGetId(
+  sql: string,
+  params: unknown[],
+  fallbackId: string,
+): Promise<string> {
+  const result = await db.run(sql, params)
+  const id = result.lastInsertRowid
+  return id ? String(id) : fallbackId
+}
+
+/**
+ * Get the id of an existing row by slug, or null if it doesn't exist.
+ */
+async function getIdBySlug(table: string, slug: string): Promise<string | null> {
+  const row = await db.get<{ id: string }>(
+    `SELECT id FROM ${table} WHERE slug = ?`,
+    [slug],
+  )
+  return row ? row.id : null
+}
+
 async function seed() {
   console.log('Seeding demo data...')
 
-  // Insert manufacturers
+  // Idempotent: if already seeded, skip.
+  if (await isSeeded()) {
+    console.log('Database already seeded. Skipping.')
+    return
+  }
+
+  // Insert manufacturers (idempotent via slug check)
   const manufacturerIds: Record<string, string> = {}
   for (const m of DEMO_MANUFACTURERS) {
-    const result = await db.run(
-      'INSERT INTO manufacturers (id, name, slug, logo_url, description, is_active) VALUES (?, ?, ?, ?, ?, ?) RETURNING id',
-      [m.name.toLowerCase().replace(/\s+/g, '-'), m.name, m.slug, m.logo_url, m.description, 1],
+    const existing = await getIdBySlug('manufacturers', m.slug)
+    if (existing) {
+      manufacturerIds[m.name] = existing
+      console.log(`  Manufacturer (exists): ${m.name}`)
+      continue
+    }
+    const id = await insertAndGetId(
+      'INSERT INTO manufacturers (name, slug, logo_url, description, is_active, vehicle_count) VALUES (?, ?, ?, ?, ?, ?)',
+      [m.name, m.slug, m.logo_url, m.description, 1, 0],
+      `man_${m.slug}`,
     )
-    manufacturerIds[m.name] = String(result.lastInsertRowid || '')
+    manufacturerIds[m.name] = id
     console.log(`  Manufacturer: ${m.name}`)
   }
 
-  // Insert categories
+  // Insert categories (idempotent via slug check)
   const categoryIds: Record<string, string> = {}
   for (const c of DEMO_CATEGORIES) {
-    const result = await db.run(
-      'INSERT INTO vehicle_categories (id, name, slug, description, sort_order) VALUES (?, ?, ?, ?, ?) RETURNING id',
-      [c.name.toLowerCase().replace(/\s+/g, '-'), c.name, c.slug, c.description, c.sort_order],
+    const existing = await getIdBySlug('vehicle_categories', c.slug)
+    if (existing) {
+      categoryIds[c.name] = existing
+      console.log(`  Category (exists): ${c.name}`)
+      continue
+    }
+    const id = await insertAndGetId(
+      'INSERT INTO vehicle_categories (name, slug, image_url, description, sort_order) VALUES (?, ?, ?, ?, ?)',
+      [c.name, c.slug, null, c.description, c.sort_order],
+      `cat_${c.slug}`,
     )
-    categoryIds[c.name] = String(result.lastInsertRowid || '')
+    categoryIds[c.name] = id
     console.log(`  Category: ${c.name}`)
   }
 
-  // Insert vehicles
+  // Insert vehicles (idempotent via slug check)
   for (const v of DEMO_VEHICLES) {
     const manuId = manufacturerIds[v.manufacturer]
     const catId = categoryIds[v.category]
     const slug = `${v.manufacturer.toLowerCase().replace(/\s+/g, '-')}-${v.model.toLowerCase().replace(/\s+/g, '-')}-${v.year}`
 
-    const result = await db.run(
+    const existing = await getIdBySlug('vehicles', slug)
+    if (existing) {
+      console.log(`  Vehicle (exists): ${v.manufacturer} ${v.model} (${v.year})`)
+      continue
+    }
+
+    const vehicleId = await insertAndGetId(
       `INSERT INTO vehicles (
-        id, manufacturer_id, category_id, model, variant, slug, year, condition,
+        manufacturer_id, category_id, model, variant, slug, year, condition,
         price, currency, mileage, transmission, fuel_type, engine_capacity,
         horsepower, torque, acceleration, top_speed, drivetrain,
         exterior_color, interior_color, description, availability,
         featured, new_arrival, stock_number, is_demo
-      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?) RETURNING id`,
+      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
       [
-        `veh-${slug}`,
         manuId,
         catId,
         v.model,
@@ -322,26 +377,26 @@ async function seed() {
         v.stock_number,
         1,
       ],
+      `veh-${slug}`,
     )
-    const vehicleId = String(result.lastInsertRowid || '')
     console.log(`  Vehicle: ${v.manufacturer} ${v.model} (${v.year})`)
 
     // Insert vehicle images
     await db.run(
-      'INSERT INTO vehicle_images (id, vehicle_id, url, alt, sort_order, is_primary) VALUES (?, ?, ?, ?, ?, ?)',
-      [`img-${vehicleId}-1`, vehicleId, `/images/vehicles/${v.manufacturer.toLowerCase()}/${slug}-front.webp`, `${v.manufacturer} ${v.model} front view`, 1, 1],
+      'INSERT INTO vehicle_images (vehicle_id, url, alt, sort_order, is_primary) VALUES (?, ?, ?, ?, ?)',
+      [vehicleId, `/images/vehicles/${v.manufacturer.toLowerCase()}/${slug}-front.webp`, `${v.manufacturer} ${v.model} front view`, 1, 1],
     )
     await db.run(
-      'INSERT INTO vehicle_images (id, vehicle_id, url, alt, sort_order, is_primary) VALUES (?, ?, ?, ?, ?, ?)',
-      [`img-${vehicleId}-2`, vehicleId, `/images/vehicles/${v.manufacturer.toLowerCase()}/${slug}-side.webp`, `${v.manufacturer} ${v.model} side view`, 2, 0],
+      'INSERT INTO vehicle_images (vehicle_id, url, alt, sort_order, is_primary) VALUES (?, ?, ?, ?, ?)',
+      [vehicleId, `/images/vehicles/${v.manufacturer.toLowerCase()}/${slug}-side.webp`, `${v.manufacturer} ${v.model} side view`, 2, 0],
     )
     await db.run(
-      'INSERT INTO vehicle_images (id, vehicle_id, url, alt, sort_order, is_primary) VALUES (?, ?, ?, ?, ?, ?)',
-      [`img-${vehicleId}-3`, vehicleId, `/images/vehicles/${v.manufacturer.toLowerCase()}/${slug}-rear.webp`, `${v.manufacturer} ${v.model} rear view`, 3, 0],
+      'INSERT INTO vehicle_images (vehicle_id, url, alt, sort_order, is_primary) VALUES (?, ?, ?, ?, ?)',
+      [vehicleId, `/images/vehicles/${v.manufacturer.toLowerCase()}/${slug}-rear.webp`, `${v.manufacturer} ${v.model} rear view`, 3, 0],
     )
     await db.run(
-      'INSERT INTO vehicle_images (id, vehicle_id, url, alt, sort_order, is_primary) VALUES (?, ?, ?, ?, ?, ?)',
-      [`img-${vehicleId}-4`, vehicleId, `/images/vehicles/${v.manufacturer.toLowerCase()}/${slug}-interior.webp`, `${v.manufacturer} ${v.model} interior`, 4, 0],
+      'INSERT INTO vehicle_images (vehicle_id, url, alt, sort_order, is_primary) VALUES (?, ?, ?, ?, ?)',
+      [vehicleId, `/images/vehicles/${v.manufacturer.toLowerCase()}/${slug}-interior.webp`, `${v.manufacturer} ${v.model} interior`, 4, 0],
     )
 
     // Insert specifications
@@ -361,8 +416,8 @@ async function seed() {
 
     for (const spec of specs) {
       await db.run(
-        'INSERT INTO vehicle_specifications (id, vehicle_id, spec_group, spec_key, spec_value) VALUES (?, ?, ?, ?, ?)',
-        [`spec-${vehicleId}-${spec.group}-${spec.key}`, vehicleId, spec.group, spec.key, spec.value],
+        'INSERT INTO vehicle_specifications (vehicle_id, spec_group, spec_key, spec_value) VALUES (?, ?, ?, ?)',
+        [vehicleId, spec.group, spec.key, spec.value],
       )
     }
   }

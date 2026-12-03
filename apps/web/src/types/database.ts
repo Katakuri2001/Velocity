@@ -64,6 +64,7 @@ export type Vehicle = {
   featured: number
   new_arrival: number
   stock_number?: string
+  vin?: string
   is_demo: number
   created_at: string
   updated_at: string

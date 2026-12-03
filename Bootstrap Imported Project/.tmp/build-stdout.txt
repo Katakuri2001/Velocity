@@ -1,0 +1,245 @@
+
+> velocity@0.1.0 build
+> npm run build --workspace=apps/web
+
+
+> @velocity/web@0.1.0 build
+> next build
+
+  ▲ Next.js 14.2.5
+
+   Creating an optimized production build ...
+ ✓ Compiled successfully
+   Linting and checking validity of types ...
+
+./src/app/(public)/category/[slug]/page.tsx
+18:50  Warning: Unexpected any. Specify a different type.  @typescript-eslint/no-explicit-any
+64:49  Warning: Unexpected any. Specify a different type.  @typescript-eslint/no-explicit-any
+120:35  Warning: Unexpected any. Specify a different type.  @typescript-eslint/no-explicit-any
+
+./src/app/(public)/compare/compare-content.tsx
+11:44  Warning: Unexpected any. Specify a different type.  @typescript-eslint/no-explicit-any
+
+./src/app/(public)/favorites/favorites-content.tsx
+4:8  Warning: 'Link' is defined but never used.  @typescript-eslint/no-unused-vars
+7:10  Warning: 'GlassPanel' is defined but never used.  @typescript-eslint/no-unused-vars
+12:44  Warning: Unexpected any. Specify a different type.  @typescript-eslint/no-explicit-any
+90:29  Warning: Unexpected any. Specify a different type.  @typescript-eslint/no-explicit-any
+
+./src/app/(public)/inventory/[slug]/page.tsx
+9:10  Warning: 'Skeleton' is defined but never used.  @typescript-eslint/no-unused-vars
+
+./src/app/(public)/inventory/page.tsx
+7:10  Warning: 'VehicleCardSkeleton' is defined but never used.  @typescript-eslint/no-unused-vars
+131:35  Warning: Unexpected any. Specify a different type.  @typescript-eslint/no-explicit-any
+
+./src/app/(public)/loading.tsx
+2:8  Warning: 'Link' is defined but never used.  @typescript-eslint/no-unused-vars
+
+./src/app/admin/audit-logs/page.tsx
+4:8  Warning: 'Link' is defined but never used.  @typescript-eslint/no-unused-vars
+5:10  Warning: 'Button' is defined but never used.  @typescript-eslint/no-unused-vars
+9:36  Warning: Unexpected any. Specify a different type.  @typescript-eslint/no-explicit-any
+80:30  Warning: Unexpected any. Specify a different type.  @typescript-eslint/no-explicit-any
+
+./src/app/admin/categories/new/page.tsx
+13:37  Warning: Unexpected any. Specify a different type.  @typescript-eslint/no-explicit-any
+
+./src/app/admin/categories/page.tsx
+9:48  Warning: Unexpected any. Specify a different type.  @typescript-eslint/no-explicit-any
+77:36  Warning: Unexpected any. Specify a different type.  @typescript-eslint/no-explicit-any
+
+./src/app/admin/content/page.tsx
+4:8  Warning: 'Link' is defined but never used.  @typescript-eslint/no-unused-vars
+5:10  Warning: 'Button' is defined but never used.  @typescript-eslint/no-unused-vars
+9:42  Warning: Unexpected any. Specify a different type.  @typescript-eslint/no-explicit-any
+10:44  Warning: Unexpected any. Specify a different type.  @typescript-eslint/no-explicit-any
+63:32  Warning: Unexpected any. Specify a different type.  @typescript-eslint/no-explicit-any
+86:33  Warning: Unexpected any. Specify a different type.  @typescript-eslint/no-explicit-any
+
+./src/app/admin/dashboard/page.tsx
+88:51  Warning: Unexpected any. Specify a different type.  @typescript-eslint/no-explicit-any
+100:56  Warning: Unexpected any. Specify a different type.  @typescript-eslint/no-explicit-any
+106:62  Warning: Unexpected any. Specify a different type.  @typescript-eslint/no-explicit-any
+
+./src/app/admin/enquiries/page.tsx
+4:8  Warning: 'Link' is defined but never used.  @typescript-eslint/no-unused-vars
+9:46  Warning: Unexpected any. Specify a different type.  @typescript-eslint/no-explicit-any
+75:35  Warning: Unexpected any. Specify a different type.  @typescript-eslint/no-explicit-any
+
+./src/app/admin/manufacturers/new/page.tsx
+13:37  Warning: Unexpected any. Specify a different type.  @typescript-eslint/no-explicit-any
+
+./src/app/admin/manufacturers/page.tsx
+9:54  Warning: Unexpected any. Specify a different type.  @typescript-eslint/no-explicit-any
+78:39  Warning: Unexpected any. Specify a different type.  @typescript-eslint/no-explicit-any
+
+./src/app/admin/test-drives/page.tsx
+4:8  Warning: 'Link' is defined but never used.  @typescript-eslint/no-unused-vars
+9:48  Warning: Unexpected any. Specify a different type.  @typescript-eslint/no-explicit-any
+75:36  Warning: Unexpected any. Specify a different type.  @typescript-eslint/no-explicit-any
+
+./src/app/admin/vehicles/[id]/page.tsx
+12:42  Warning: Unexpected any. Specify a different type.  @typescript-eslint/no-explicit-any
+65:37  Warning: Unexpected any. Specify a different type.  @typescript-eslint/no-explicit-any
+
+./src/app/admin/vehicles/new/page.tsx
+13:37  Warning: Unexpected any. Specify a different type.  @typescript-eslint/no-explicit-any
+
+./src/app/admin/vehicles/page.tsx
+9:44  Warning: Unexpected any. Specify a different type.  @typescript-eslint/no-explicit-any
+80:34  Warning: Unexpected any. Specify a different type.  @typescript-eslint/no-explicit-any
+
+./src/app/api/admin/audit-logs/route.ts
+29:17  Warning: Unexpected any. Specify a different type.  @typescript-eslint/no-explicit-any
+
+./src/app/api/admin/categories/[id]/route.ts
+24:17  Warning: Unexpected any. Specify a different type.  @typescript-eslint/no-explicit-any
+76:17  Warning: Unexpected any. Specify a different type.  @typescript-eslint/no-explicit-any
+117:17  Warning: Unexpected any. Specify a different type.  @typescript-eslint/no-explicit-any
+
+./src/app/api/admin/categories/route.ts
+14:17  Warning: Unexpected any. Specify a different type.  @typescript-eslint/no-explicit-any
+62:17  Warning: Unexpected any. Specify a different type.  @typescript-eslint/no-explicit-any
+
+./src/app/api/admin/content/route.ts
+18:17  Warning: Unexpected any. Specify a different type.  @typescript-eslint/no-explicit-any
+91:17  Warning: Unexpected any. Specify a different type.  @typescript-eslint/no-explicit-any
+
+./src/app/api/admin/enquiries/[id]/route.ts
+14:21  Warning: 'internal_notes' is assigned a value but never used.  @typescript-eslint/no-unused-vars
+43:17  Warning: Unexpected any. Specify a different type.  @typescript-eslint/no-explicit-any
+
+./src/app/api/admin/manufacturers/[id]/route.ts
+24:17  Warning: Unexpected any. Specify a different type.  @typescript-eslint/no-explicit-any
+76:17  Warning: Unexpected any. Specify a different type.  @typescript-eslint/no-explicit-any
+117:17  Warning: Unexpected any. Specify a different type.  @typescript-eslint/no-explicit-any
+
+./src/app/api/admin/manufacturers/route.ts
+14:17  Warning: Unexpected any. Specify a different type.  @typescript-eslint/no-explicit-any
+62:17  Warning: Unexpected any. Specify a different type.  @typescript-eslint/no-explicit-any
+
+./src/app/api/admin/test-drives/[id]/route.ts
+43:17  Warning: Unexpected any. Specify a different type.  @typescript-eslint/no-explicit-any
+
+./src/app/api/admin/upload/route.ts
+69:17  Warning: Unexpected any. Specify a different type.  @typescript-eslint/no-explicit-any
+
+./src/app/api/admin/vehicles/[id]/route.ts
+38:17  Warning: Unexpected any. Specify a different type.  @typescript-eslint/no-explicit-any
+137:17  Warning: Unexpected any. Specify a different type.  @typescript-eslint/no-explicit-any
+178:17  Warning: Unexpected any. Specify a different type.  @typescript-eslint/no-explicit-any
+
+./src/app/api/admin/vehicles/route.ts
+31:17  Warning: Unexpected any. Specify a different type.  @typescript-eslint/no-explicit-any
+119:17  Warning: Unexpected any. Specify a different type.  @typescript-eslint/no-explicit-any
+
+./src/app/api/vehicles/route.ts
+68:44  Warning: Unexpected any. Specify a different type.  @typescript-eslint/no-explicit-any
+82:52  Warning: Unexpected any. Specify a different type.  @typescript-eslint/no-explicit-any
+
+./src/components/admin/admin-header.tsx
+10:31  Warning: 'user' is defined but never used.  @typescript-eslint/no-unused-vars
+
+./src/components/admin/category-form.tsx
+8:17  Warning: Unexpected any. Specify a different type.  @typescript-eslint/no-explicit-any
+9:20  Warning: Unexpected any. Specify a different type.  @typescript-eslint/no-explicit-any
+
+./src/components/admin/manufacturer-form.tsx
+8:17  Warning: Unexpected any. Specify a different type.  @typescript-eslint/no-explicit-any
+9:20  Warning: Unexpected any. Specify a different type.  @typescript-eslint/no-explicit-any
+
+./src/components/admin/vehicle-form.tsx
+7:17  Warning: Unexpected any. Specify a different type.  @typescript-eslint/no-explicit-any
+8:20  Warning: Unexpected any. Specify a different type.  @typescript-eslint/no-explicit-any
+
+./src/components/comparison/comparison-table.tsx
+4:8  Warning: 'Link' is defined but never used.  @typescript-eslint/no-unused-vars
+7:13  Warning: Unexpected any. Specify a different type.  @typescript-eslint/no-explicit-any
+11:62  Warning: Unexpected any. Specify a different type.  @typescript-eslint/no-explicit-any
+12:48  Warning: Unexpected any. Specify a different type.  @typescript-eslint/no-explicit-any
+13:46  Warning: Unexpected any. Specify a different type.  @typescript-eslint/no-explicit-any
+14:48  Warning: Unexpected any. Specify a different type.  @typescript-eslint/no-explicit-any
+15:52  Warning: Unexpected any. Specify a different type.  @typescript-eslint/no-explicit-any
+16:62  Warning: Unexpected any. Specify a different type.  @typescript-eslint/no-explicit-any
+17:56  Warning: Unexpected any. Specify a different type.  @typescript-eslint/no-explicit-any
+18:68  Warning: Unexpected any. Specify a different type.  @typescript-eslint/no-explicit-any
+19:58  Warning: Unexpected any. Specify a different type.  @typescript-eslint/no-explicit-any
+20:50  Warning: Unexpected any. Specify a different type.  @typescript-eslint/no-explicit-any
+21:60  Warning: Unexpected any. Specify a different type.  @typescript-eslint/no-explicit-any
+22:56  Warning: Unexpected any. Specify a different type.  @typescript-eslint/no-explicit-any
+23:58  Warning: Unexpected any. Specify a different type.  @typescript-eslint/no-explicit-any
+24:56  Warning: Unexpected any. Specify a different type.  @typescript-eslint/no-explicit-any
+25:62  Warning: Unexpected any. Specify a different type.  @typescript-eslint/no-explicit-any
+
+./src/components/comparison/comparison-tray.tsx
+7:10  Warning: 'GlassPanel' is defined but never used.  @typescript-eslint/no-unused-vars
+10:11  Warning: 'ComparisonTrayProps' is defined but never used.  @typescript-eslint/no-unused-vars
+
+./src/components/comparison/use-comparison.ts
+9:3  Warning: 'getComparisonCount' is defined but never used.  @typescript-eslint/no-unused-vars
+
+./src/components/favorites/use-favorites.ts
+9:3  Warning: 'getFavoritesCount' is defined but never used.  @typescript-eslint/no-unused-vars
+11:3  Warning: 'isFavorite' is defined but never used.  @typescript-eslint/no-unused-vars
+
+./src/components/inventory/filter-sidebar.tsx
+9:18  Warning: Unexpected any. Specify a different type.  @typescript-eslint/no-explicit-any
+10:15  Warning: Unexpected any. Specify a different type.  @typescript-eslint/no-explicit-any
+138:30  Warning: 'e' is defined but never used.  @typescript-eslint/no-unused-vars
+148:30  Warning: 'e' is defined but never used.  @typescript-eslint/no-unused-vars
+
+./src/components/inventory/view-mode-toggle.tsx
+6:11  Warning: 'ViewModeToggleProps' is defined but never used.  @typescript-eslint/no-unused-vars
+
+./src/components/showroom/related-vehicles.tsx
+5:10  Warning: 'GlassPanel' is defined but never used.  @typescript-eslint/no-unused-vars
+8:12  Warning: Unexpected any. Specify a different type.  @typescript-eslint/no-explicit-any
+11:35  Warning: 'vehicle' is defined but never used.  @typescript-eslint/no-unused-vars
+
+./src/components/showroom/vehicle-enquiry-panel.tsx
+7:12  Warning: Unexpected any. Specify a different type.  @typescript-eslint/no-explicit-any
+10:39  Warning: 'vehicle' is defined but never used.  @typescript-eslint/no-unused-vars
+
+./src/components/showroom/vehicle-features.tsx
+7:12  Warning: Unexpected any. Specify a different type.  @typescript-eslint/no-explicit-any
+19:35  Warning: 'vehicle' is defined but never used.  @typescript-eslint/no-unused-vars
+
+./src/components/showroom/vehicle-gallery.tsx
+5:10  Warning: 'GlassPanel' is defined but never used.  @typescript-eslint/no-unused-vars
+9:11  Warning: Unexpected any. Specify a different type.  @typescript-eslint/no-explicit-any
+10:12  Warning: Unexpected any. Specify a different type.  @typescript-eslint/no-explicit-any
+
+./src/components/showroom/vehicle-identity.tsx
+8:12  Warning: Unexpected any. Specify a different type.  @typescript-eslint/no-explicit-any
+
+./src/components/showroom/vehicle-specifications.tsx
+4:10  Warning: 'GlassPanel' is defined but never used.  @typescript-eslint/no-unused-vars
+7:19  Warning: Unexpected any. Specify a different type.  @typescript-eslint/no-explicit-any
+8:12  Warning: Unexpected any. Specify a different type.  @typescript-eslint/no-explicit-any
+
+./src/lib/auth.test.ts
+15:10  Warning: 'db' is defined but never used.  @typescript-eslint/no-unused-vars
+
+./src/lib/db.ts
+95:125  Warning: Unexpected any. Specify a different type.  @typescript-eslint/no-explicit-any
+96:42  Warning: Unexpected any. Specify a different type.  @typescript-eslint/no-explicit-any
+105:42  Warning: Unexpected any. Specify a different type.  @typescript-eslint/no-explicit-any
+114:137  Warning: Unexpected any. Specify a different type.  @typescript-eslint/no-explicit-any
+116:42  Warning: Unexpected any. Specify a different type.  @typescript-eslint/no-explicit-any
+137:25  Warning: Unexpected any. Specify a different type.  @typescript-eslint/no-explicit-any
+137:33  Warning: Unexpected any. Specify a different type.  @typescript-eslint/no-explicit-any
+167:11  Warning: 'placeholders' is assigned a value but never used.  @typescript-eslint/no-unused-vars
+206:17  Warning: 'id' is assigned a value but never used.  @typescript-eslint/no-unused-vars
+
+./src/lib/favorites.test.ts
+1:44  Warning: 'afterEach' is defined but never used.  @typescript-eslint/no-unused-vars
+1:55  Warning: 'vi' is defined but never used.  @typescript-eslint/no-unused-vars
+
+info  - Need to disable some ESLint rules? Learn more here: https://nextjs.org/docs/basic-features/eslint#disabling-rules
+   Collecting page data ...
+   Generating static pages (0/35) ...
+   Generating static pages (8/35) 
+   Generating static pages (17/35) 
+   Generating static pages (26/35) 
+ ✓ Generating static pages (35/35)

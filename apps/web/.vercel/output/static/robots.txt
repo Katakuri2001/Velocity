@@ -1,0 +1,11 @@
+User-Agent: *
+Allow: /
+Allow: /inventory
+Allow: /category
+Allow: /compare
+Allow: /favorites
+Allow: /contact
+Disallow: /admin
+Disallow: /api/admin
+
+Sitemap: https://velocity.showroom/sitemap.xml

@@ -1,0 +1,10 @@
+{
+  "description": "A setup utility for imported Figma projects that prepares deployment configurations and verifies production and preview readiness.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}

@@ -1,16 +1,16 @@
 import type { Metadata } from 'next'
-import { Barlow_Condensed, Inter } from 'next/font/google'
+import { Inter, Playfair_Display } from 'next/font/google'
 import { SessionProvider } from '@/components/auth/session-provider'
 import { Shell } from '@/components/layout/shell'
-import { WebVitalsProvider } from '@/components/showroom/web-vitals-provider'
-import Script from 'next/script'
 import '@/styles/globals.css'
 
 const inter = Inter({ subsets: ['latin'], variable: '--font-inter' })
-const barlowCondensed = Barlow_Condensed({
+
+const playfair = Playfair_Display({
   subsets: ['latin'],
-  variable: '--font-display',
-  weight: ['400', '500', '600', '700'],
+  variable: '--font-playfair',
+  style: ['normal', 'italic'],
+  display: 'swap',
 })
 
 export const metadata: Metadata = {
@@ -68,32 +68,12 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className="h-full">
-      <body className={`${inter.variable} ${barlowCondensed.variable} h-full bg-primaryBg text-primaryText`}>
-        <SessionProvider>
-          <WebVitalsProvider>
-            <Shell>{children}</Shell>
-          </WebVitalsProvider>
-        </SessionProvider>
-        <Script
-          src={`https://www.googletagmanager.com/gtag/js?id=${process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID}`}
-          strategy="afterInteractive"
-        />
-        <Script
-          id="ga-init"
-          strategy="afterInteractive"
-          dangerouslySetInnerHTML={{
-            __html: `
-              window.dataLayer = window.dataLayer || [];
-              function gtag(){window.dataLayer.push(arguments);}
-              gtag('js', new Date());
-              gtag('config', '${process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID}', {
-                page_path: window.location.pathname,
-              });
-            `,
-          }}
-        />
-      </body>
-    </html>
+    <SessionProvider>
+      <html lang="en" className="h-full">
+        <body className={`${inter.variable} ${playfair.variable} h-full bg-primaryBg text-primaryText`}>
+          <Shell>{children}</Shell>
+        </body>
+      </html>
+    </SessionProvider>
   )
 }

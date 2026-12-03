@@ -1,108 +1,93 @@
 'use client'
 
-import Image from 'next/image'
 import Link from 'next/link'
-import { motion } from 'framer-motion'
-import { FadeContent } from './fade-content'
+import { CinematicReveal } from './cinematic-reveal'
 
-export interface HeroProps {
-  eyebrow?: string
-  headline: string
-  supportText?: string
-  primaryCta: string
-  secondaryCta: string
-  featuredImage?: string
-  featuredName?: string
-}
+const SF90_IMAGE = 'https://pub-8c38cfe6583241abbd047c611c9137dc.r2.dev/vehicles/ferrari/ferrari-sf90/primary.png'
 
-export function Hero({
-  eyebrow,
-  headline,
-  supportText,
-  primaryCta,
-  secondaryCta,
-  featuredImage,
-  featuredName,
-}: HeroProps) {
+/**
+ * Gold-lit tunnel hero: dark stage, thin gold light strips at both edges,
+ * one front-on car centred, italic serif headline. No video, no carousel.
+ */
+export function Hero() {
   return (
-    <section className="relative overflow-hidden border-b border-hairline bg-ink">
-      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_75%_45%,rgba(255,255,255,0.035),transparent_60%)]" aria-hidden="true" />
+    <section className="relative flex min-h-[100svh] flex-col justify-center overflow-hidden bg-[#050505]">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_50%_18%,rgba(201,168,106,0.20),transparent_58%)]"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-y-0 left-0 w-36 bg-[linear-gradient(to_right,rgba(201,168,106,0.30),rgba(201,168,106,0.06)_55%,transparent)] sm:w-56"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-y-0 right-0 w-36 bg-[linear-gradient(to_left,rgba(201,168,106,0.30),rgba(201,168,106,0.06)_55%,transparent)] sm:w-56"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-y-0 left-0 hidden w-32 opacity-90 sm:block"
+        style={{
+          backgroundImage:
+            'repeating-linear-gradient(to right, rgba(201,168,106,0.55) 0px, rgba(201,168,106,0.55) 1px, transparent 1px, transparent 18px)',
+          maskImage: 'linear-gradient(to right, black, transparent)',
+          WebkitMaskImage: 'linear-gradient(to right, black, transparent)',
+        }}
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-y-0 right-0 hidden w-32 opacity-90 sm:block"
+        style={{
+          backgroundImage:
+            'repeating-linear-gradient(to right, rgba(201,168,106,0.55) 0px, rgba(201,168,106,0.55) 1px, transparent 1px, transparent 18px)',
+          maskImage: 'linear-gradient(to left, black, transparent)',
+          WebkitMaskImage: 'linear-gradient(to left, black, transparent)',
+        }}
+      />
 
-      <div className="page-container relative grid min-h-[calc(100vh-4rem)] items-center gap-16 py-20 lg:grid-cols-12 lg:gap-12 lg:py-24">
-        <div className="lg:col-span-6">
-          {eyebrow && (
-            <FadeContent>
-              <p className="eyebrow">{eyebrow}</p>
-            </FadeContent>
-          )}
+      <div className="relative px-5 pb-14 pt-28 sm:px-8 md:pb-16 md:pt-32">
+        <div className="mx-auto flex max-w-6xl flex-col items-center text-center">
+          <CinematicReveal>
+            <p className="text-[0.68rem] font-manrope uppercase tracking-[0.34em] text-[#a98f5c] sm:text-xs">
+              The showroom
+            </p>
+          </CinematicReveal>
 
-          <FadeContent delay={0.08}>
-            <h1 className="mt-7 max-w-2xl font-display text-[clamp(2.75rem,5vw,4rem)] font-normal leading-[1.03] tracking-[-0.03em] text-primary">
-              {headline}
+          <CinematicReveal delay={0.08}>
+            <h1 className="mt-5 font-display text-[clamp(3rem,10vw,7rem)] font-normal italic leading-[0.95] text-[#f2efe9]">
+              Step inside.
             </h1>
-          </FadeContent>
+          </CinematicReveal>
 
-          {supportText && (
-            <FadeContent delay={0.16} className="mt-7 max-w-lg">
-              <p className="text-base leading-relaxed text-muted sm:text-lg">{supportText}</p>
-            </FadeContent>
-          )}
+          <CinematicReveal delay={0.16}>
+            <p className="mt-5 max-w-md text-base leading-relaxed text-[#d4d4d8] sm:text-lg">
+              Eleven exceptional cars. One showroom.
+            </p>
+          </CinematicReveal>
 
-          <FadeContent delay={0.24} className="mt-10 flex flex-wrap items-center gap-8">
+          <CinematicReveal delay={0.24}>
             <Link
               href="/inventory"
-              className="focus-ring inline-flex items-center border border-gold px-7 py-3.5 text-[11px] font-medium uppercase tracking-[0.2em] text-gold transition-colors duration-300 hover:border-goldHover hover:text-goldHover"
+              className="focus-ring mt-8 inline-flex items-center justify-center rounded-full border border-[rgba(201,168,106,0.5)] px-7 py-3 text-xs font-manrope uppercase tracking-[0.18em] text-[#e7dcc4] transition-colors hover:border-[#c9a86a] hover:text-[#f7f2e7]"
             >
-              {primaryCta}
+              Explore collection
             </Link>
-            <Link
-              href="/inventory/ferrari-sf90#enquiry"
-              className="focus-ring border-b border-hairline pb-1 text-[11px] uppercase tracking-[0.2em] text-muted transition-colors duration-300 hover:border-gold hover:text-primary"
-            >
-              {secondaryCta}
-            </Link>
-          </FadeContent>
+          </CinematicReveal>
 
-          <FadeContent delay={0.32} className="mt-14 flex items-center gap-4 text-[11px] uppercase tracking-[0.2em] text-muted/70">
-            <span className="h-px w-10 bg-gold/60" aria-hidden="true" />
-            <span>Curated performance · Private collection</span>
-          </FadeContent>
-        </div>
-
-        <motion.div
-          initial={{ opacity: 0, y: 16 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.24, ease: 'easeOut' }}
-          className="lg:col-span-6"
-        >
-          <div className="relative aspect-[5/4] w-full border border-hairline bg-surface sm:aspect-[4/3] lg:aspect-auto lg:h-[620px]">
-            {featuredImage ? (
-              <Image
-                src={featuredImage}
-                alt={featuredName || 'Featured vehicle'}
-                fill
-                sizes="(max-width: 1024px) 100vw, 50vw"
-                className="object-contain object-center p-6 sm:p-10"
-                priority
+          <CinematicReveal delay={0.32} className="mt-10 w-full">
+            <div className="relative mx-auto w-full max-w-3xl">
+              <img
+                src={SF90_IMAGE}
+                alt="Ferrari SF90, front view"
+                width={1024}
+                height={1024}
+                className="mx-auto block h-auto max-h-[44vh] w-auto max-w-full object-contain"
+                loading="eager"
+                decoding="async"
               />
-            ) : (
-              <div className="absolute inset-0 flex items-center justify-center text-sm text-muted">
-                Featured vehicle on enquiry
-              </div>
-            )}
-            <div className="absolute inset-x-0 bottom-0 flex items-end justify-between border-t border-hairline bg-ink/70 px-5 py-4 sm:px-7">
-              <div>
-                <p className="eyebrow">Featured</p>
-                <p className="mt-1 font-display text-xl text-primary sm:text-2xl">
-                  {featuredName || 'The art of the drive'}
-                </p>
-              </div>
-              <span className="hidden text-[11px] uppercase tracking-[0.2em] text-muted/70 sm:block">
-                Velocity collection
-              </span>
             </div>
-          </div>
-        </motion.div>
+          </CinematicReveal>
+        </div>
       </div>
     </section>
   )

@@ -1,5 +1,6 @@
 import { Hero } from '@/components/showroom/hero'
 import { ShowroomSection } from '@/components/showroom/showroom-section'
+import { FeaturedCollection } from '@/components/showroom/featured-collection'
 import {
   DetailSection,
   FooterCloser,
@@ -36,6 +37,7 @@ export default function HomePage() {
       <IntroOverlay />
       <Hero />
       <ShowroomSection />
+      <FeaturedCollection />
       <DetailSection />
       <IvorySection />
       <NumberedCards />

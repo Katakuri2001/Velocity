@@ -2,47 +2,48 @@ import Link from 'next/link'
 
 export function Footer() {
   return (
-    <footer className="relative overflow-hidden border-t border-white/10 bg-[#050505] px-5 py-12 sm:px-8 lg:px-12">
-      <div className="pointer-events-none absolute -bottom-24 left-1/2 -translate-x-1/2 font-display text-[22vw] font-bold uppercase leading-none tracking-[-0.07em] text-white/[0.025]">
-        Velocity
-      </div>
-      <div className="relative mx-auto max-w-[1500px]">
-        <div className="grid gap-10 border-b border-white/10 pb-10 md:grid-cols-[1.5fr_1fr_1fr]">
-          <div>
-            <Link href="/" className="font-display text-3xl font-semibold uppercase tracking-[0.16em] text-white">
-              Velocity
+    <footer className="border-t border-hairline bg-ink">
+      <div className="page-container py-16 md:py-20">
+        <div className="grid gap-12 md:grid-cols-12 md:gap-8">
+          <div className="md:col-span-6">
+            <Link
+              href="/"
+              className="focus-ring font-display text-2xl font-medium tracking-[0.22em] text-primary transition-colors duration-300 hover:text-gold"
+            >
+              VELOCITY
             </Link>
-            <p className="mt-4 max-w-sm text-sm leading-7 text-white/45">
-              Rare machines. Personal curation. A private automotive experience built around the art of motion.
+            <p className="mt-5 max-w-sm text-sm leading-relaxed text-muted">
+              A private showroom for exceptional machines. Discover, compare and enquire at your own pace.
             </p>
           </div>
-          <div>
-            <p className="mb-4 text-[10px] font-bold uppercase tracking-[0.22em] text-[#d6ff00]">Navigate</p>
-            <div className="flex flex-col gap-3 text-sm text-white/60">
-              <Link href="/#collection" className="hover:text-white">Collection</Link>
-              <Link href="/#performance" className="hover:text-white">Performance</Link>
-              <Link href="/#about" className="hover:text-white">Our philosophy</Link>
-              <Link href="/#contact" className="hover:text-white">Private inquiry</Link>
-            </div>
+
+          <div className="md:col-span-3">
+            <p className="eyebrow">Explore</p>
+            <nav className="mt-6 flex flex-col gap-4" aria-label="Footer navigation">
+              <Link href="/inventory" className="focus-ring w-fit text-sm text-muted transition-colors duration-300 hover:text-primary">
+                Inventory
+              </Link>
+              <Link href="/compare" className="focus-ring w-fit text-sm text-muted transition-colors duration-300 hover:text-primary">
+                Compare
+              </Link>
+              <Link href="/favorites" className="focus-ring w-fit text-sm text-muted transition-colors duration-300 hover:text-primary">
+                Favorites
+              </Link>
+            </nav>
           </div>
-          <div>
-            <p className="mb-4 text-[10px] font-bold uppercase tracking-[0.22em] text-[#d6ff00]">Follow</p>
-            <div className="flex flex-col gap-3 text-sm text-white/60">
-              <a href="https://www.instagram.com/lamborghini/" target="_blank" rel="noreferrer" className="hover:text-white">
-                Instagram ↗
-              </a>
-              <a href="https://www.youtube.com/@Lamborghini" target="_blank" rel="noreferrer" className="hover:text-white">
-                YouTube ↗
-              </a>
-              <a href="https://www.linkedin.com/company/automobili-lamborghini-s-p-a-/" target="_blank" rel="noreferrer" className="hover:text-white">
-                LinkedIn ↗
-              </a>
-            </div>
+
+          <div className="md:col-span-3">
+            <p className="eyebrow">Contact</p>
+            <Link href="/inventory/ferrari-sf90#enquiry" className="focus-ring mt-6 inline-block text-sm text-muted transition-colors duration-300 hover:text-primary">
+              Speak with the showroom
+            </Link>
+            <p className="mt-6 text-xs text-muted/80">Demo content. Not real inventory.</p>
           </div>
         </div>
-        <div className="flex flex-col gap-3 pt-6 text-[10px] uppercase tracking-[0.16em] text-white/30 sm:flex-row sm:items-center sm:justify-between">
-          <p>© {new Date().getFullYear()} Velocity Private Showroom</p>
-          <p>Demo experience · Inventory shown for presentation</p>
+
+        <div className="mt-16 flex flex-col gap-3 border-t border-hairline pt-6 text-[11px] uppercase tracking-[0.2em] text-muted/70 sm:flex-row sm:items-center sm:justify-between">
+          <span>Velocity — Premium Automotive Showroom</span>
+          <span>Price on enquiry</span>
         </div>
       </div>
     </footer>

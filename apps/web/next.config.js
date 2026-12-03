@@ -5,6 +5,10 @@ const withBundleAnalyzer = require('@next/bundle-analyzer')({
 
 const nextConfig = {
   reactStrictMode: true,
+  experimental: {
+    serverActions: true,
+    cpus: 1,
+  },
   images: {
     remotePatterns: [
       { protocol: 'https', hostname: '**.r2.dev' },

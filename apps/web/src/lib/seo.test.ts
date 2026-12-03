@@ -67,15 +67,28 @@ describe('SEO helpers', () => {
   })
 
   describe('generateAutoDealerJsonLd', () => {
-    it('generates valid AutoDealer structured data', () => {
+    it('generates valid AutoDealer structured data without fake dealer info', () => {
       const result = generateAutoDealerJsonLd()
 
       expect(result['@context']).toBe('https://schema.org/')
       expect(result['@type']).toBe('AutoDealer')
       expect(result.name).toBe('Velocity — Premium Automotive Showroom')
+      // Telephone is omitted when not configured (no fake data)
+      expect(result.telephone).toBeUndefined()
+      // Address defaults to country only
+      expect(result.address.addressCountry).toBe('US')
+      expect(result.address.streetAddress).toBeUndefined()
+      expect(result.address.addressLocality).toBeUndefined()
+      // No fabricated aggregate rating
+      expect(result.aggregateRating).toBeUndefined()
+    })
+
+    it('includes dealer telephone when configured via env var', () => {
+      const original = process.env.DEALER_TELEPHONE
+      process.env.DEALER_TELEPHONE = '+1 (555) 010-2020'
+      const result = generateAutoDealerJsonLd()
+      process.env.DEALER_TELEPHONE = original
       expect(result.telephone).toBe('+1 (555) 010-2020')
-      expect(result.address.addressLocality).toBe('Luxury City')
-      expect(result.aggregateRating?.ratingValue).toBe('4.9')
     })
   })
 })

@@ -15,7 +15,7 @@ const config: Config = {
         primaryText: '#F5F5F5',
         secondaryText: '#A3A6AC',
         accentChampagne: '#C5B39E',
-        accentElectricBlue: '#3B82F6',
+        accentElectricBlue: '#D6FF00',
       },
       fontFamily: {
         sans: ['var(--font-inter)', 'sans-serif'],

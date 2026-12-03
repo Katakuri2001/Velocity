@@ -12,13 +12,15 @@ export default function Error({ reset }: { reset: () => void }) {
 
   return (
     <div className="max-w-7xl mx-auto px-6 py-24 text-center">
-      <div className="w-16 h-16 rounded-full bg-red-500/20 flex items-center justify-center mx-auto mb-6">
-        <span className="text-3xl">⚠️</span>
+      <div className="relative inline-flex items-center justify-center">
+        <div className="absolute inset-0 rounded-full bg-[#d6ff00]/10 blur-[20px]" />
+        <div className="relative w-16 h-16 rounded-full bg-[#0a0a09] flex items-center justify-center mx-auto mb-6 z-10 border border-white/10">
+          <span className="text-3xl">⚠️</span>
+        </div>
       </div>
-      <h1 className="font-display text-3xl font-bold text-primaryText mb-4">
-        Something went wrong
-      </h1>
-      <p className="text-secondaryText font-manrope mb-8 max-w-md mx-auto">
+      <p className="section-kicker mb-4">Something went wrong</p>
+      <h1 className="section-title mb-6">Something went wrong</h1>
+      <p className="text-secondaryText font-manrope mb-10 max-w-md mx-auto">
         We encountered an unexpected error. Please try refreshing the page or contact our showroom team.
       </p>
       <div className="flex flex-col sm:flex-row gap-3 justify-center">

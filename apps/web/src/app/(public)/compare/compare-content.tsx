@@ -49,7 +49,7 @@ export default function CompareContent() {
 
   if (!isLoaded) {
     return (
-      <div className="page-container py-10 md:py-14">
+      <div className="max-w-7xl mx-auto px-6 py-12">
         <h1 className="font-display text-3xl font-bold text-primaryText mb-8">Compare</h1>
         <div className="glass-panel rounded-xl p-12 border glass-border text-center">
           <SkeletonLoader />
@@ -60,21 +60,18 @@ export default function CompareContent() {
 
   if (comparison.length === 0) {
     return (
-      <div className="page-container py-10 md:py-14">
+      <div className="max-w-7xl mx-auto px-6 py-12">
         <h1 className="font-display text-3xl font-bold text-primaryText mb-8">Compare</h1>
-        <GlassPanel className="mt-8 rounded-2xl border-glassBorder p-6 md:p-10">
-          <ComparisonEmpty />
-        </GlassPanel>
+        <ComparisonEmpty />
       </div>
     )
   }
 
   return (
-    <div className="page-container py-10 md:py-14">
-      <h1 className="font-display text-3xl font-bold text-primaryText mb-8">
-        Vehicle Comparison
-      </h1>
-      <p className="text-secondaryText font-manrope mb-8">
+    <div className="max-w-7xl mx-auto px-6 py-12">
+      <p className="section-kicker">Compare vehicles</p>
+      <h1 className="section-title mt-6">Vehicle Comparison</h1>
+      <p className="mt-4 text-secondaryText font-manrope mb-8">
         Comparing {vehicles.length} vehicle{vehicles.length !== 1 ? 's' : ''}. Select up to 4.
       </p>
 
